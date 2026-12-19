@@ -3,25 +3,60 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Menu, X, ChevronDown, Smartphone, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { DOWNLOAD_PAGE_URL } from '@/lib/constants';
+import { getFeatureEntry } from '@/lib/catalogue';
+import WhatsAppCTA from './WhatsAppCTA';
 
 type NavItem =
-  | { type: 'link'; label: string; href: string }
-  | { type: 'dropdown'; label: string; items: { label: string; href: string; desc: string }[] };
+  | { type: 'link'; label: string; href: string; homepageOnly?: boolean }
+  | { type: 'dropdown'; label: string; href?: string; wide?: boolean; alignRight?: boolean; items: { label: string; href: string; desc: string }[] };
+
+/* Features mega-menu: priority features first. Each entry links to its
+ * dedicated page once shipped (catalogue `href`), and until then to its
+ * section on /features — never to an unimplemented page. */
+const FEATURE_MENU_SHORT: { key: string; label: string; desc: string }[] = [
+  { key: 'past-question-practice', label: 'Past-question Practice', desc: 'Choose your exam, subject and year' },
+  { key: 'offline-learning', label: 'Offline Learning', desc: 'Practise with data off, after one online load' },
+  { key: 'mistake-notebook', label: 'Mistake Notebook', desc: 'Your wrong answers, brought back on a schedule' },
+  { key: 'daily-question-goal', label: 'Daily Question Goal', desc: '10–40 questions a day, reset at midnight' },
+  { key: 'ai-pal', label: 'AI Pal', desc: 'A study tutor in your exam and subject' },
+  { key: 'mock-exams', label: 'CBT Mock Exams', desc: 'Rehearse under time, with no help during the test' },
+  { key: 'study-planner', label: 'Study Planner', desc: 'Your week, planned around your exam date' },
+  { key: 'personalised-revision', label: 'Adaptive Learning', desc: 'Focused practice on your weaker areas' },
+  { key: 'progress-analytics', label: 'Progress Analytics', desc: 'Subject averages and study trends' },
+  { key: 'study-groups', label: 'Study Groups', desc: 'Study together with an invite code' },
+  { key: 'jamb-novel', label: 'JAMB Novel', desc: 'Explore past and upcoming reading texts' },
+];
+
+const featureMenuItems = [
+  { label: 'All features', href: '/features', desc: 'Every PassVerse capability, explained' },
+  ...FEATURE_MENU_SHORT.flatMap(({ key, label, desc }) => {
+    const entry = getFeatureEntry(key);
+    if (!entry) return [];
+    return [{ label, href: entry.href ?? `/features#${entry.group}`, desc }];
+  }),
+];
 
 const navItems: NavItem[] = [
   { type: 'link', label: 'Home', href: '/' },
   {
     type: 'dropdown',
+    label: 'Features',
+    href: '/features',
+    wide: true,
+    items: featureMenuItems,
+  },
+  { type: 'link', label: 'How It Works', href: '/how-it-works', homepageOnly: true },
+  {
+    type: 'dropdown',
     label: 'Exam Tools',
     items: [
       { label: 'Practice',        href: '/practice',        desc: 'JAMB & WAEC CBT simulation'  },
-      { label: 'Past Questions',  href: '/past-questions',  desc: 'Full archive 2001–2025'       },
-      { label: 'Score Predictor', href: '/score-predictor', desc: 'AI-powered score forecast'    },
+      { label: 'Past Questions',  href: '/past-questions',  desc: 'Browse by exam, subject and year'       },
+      { label: 'Score Predictor', href: '/score-predictor', desc: 'Explore practice-based estimates'    },
       { label: 'Cut-Off Marks',   href: '/cut-off',         desc: '200+ universities database'   },
       { label: 'Countdown',       href: '/countdown',       desc: 'Days to your exam'            },
     ],
@@ -29,26 +64,40 @@ const navItems: NavItem[] = [
   {
     type: 'dropdown',
     label: 'Resources',
+    href: '/resources',
+    alignRight: true,
     items: [
-      { label: 'Features', href: '/#features', desc: 'What PassVerse offers' },
-      { label: 'About',    href: '/about',     desc: 'Our story and mission'  },
+      { label: 'Free resources', href: '/resources', desc: 'Study guides and exam tools' },
+      { label: 'JAMB novel library', href: '/resources/jamb-novels', desc: 'Prescribed reading texts' },
+      { label: 'Education partners', href: '/partners', desc: 'Schools, educators and ambassadors' },
+      { label: 'How it works', href: '/how-it-works', desc: 'Your learning journey' },
+      { label: 'About',          href: '/about',          desc: 'Our story and mission' },
+      { label: 'Past Questions', href: '/past-questions', desc: 'Browse by exam, subject and year' },
     ],
   },
+  { type: 'link', label: 'Education Partners', href: '/partners', homepageOnly: true },
   { type: 'link', label: 'Blog',    href: '/blog'    },
   { type: 'link', label: 'Pricing', href: '/pricing' },
 ];
 
 function DropdownMenu({
   label,
+  href,
+  wide = false,
   items,
-  scrolled,
+  alignRight = false,
 }: {
   label: string;
+  href?: string;
+  wide?: boolean;
   items: { label: string; href: string; desc: string }[];
-  scrolled: boolean;
+  alignRight?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -56,57 +105,113 @@ function DropdownMenu({
         setOpen(false);
       }
     }
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape' && open) {
+        (buttonRef.current ?? linkRef.current)?.focus();
+        setOpen(false);
+      }
+    }
     document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, []);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
 
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          'flex items-center gap-1 text-sm font-medium transition-colors duration-200',
-          scrolled
-            ? 'text-[var(--color-gray-600)] hover:text-[var(--color-primary)]'
-            : 'text-white/80 hover:text-white',
-        )}
-      >
-        {label}
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="currentColor"
-          className={cn('transition-transform duration-200', open && 'rotate-180')}
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      {href ? (
+        <Link
+          ref={linkRef}
+          href={href}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          onFocus={() => setOpen(true)}
+          className={cn(
+            'flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200',
+            'text-white/90 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-pv-electric)]',
+            open && 'text-white',
+          )}
         >
-          <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+          {label}
+          <ChevronDown
+            size={14}
+            aria-hidden="true"
+            className={cn('transition-transform duration-200', open && 'rotate-180')}
+          />
+        </Link>
+      ) : (
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className={cn(
+            'flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200',
+            'text-white/90 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-pv-electric)]',
+            open && 'text-white',
+          )}
+        >
+          {label}
+          <ChevronDown
+            size={14}
+            aria-hidden="true"
+            className={cn('transition-transform duration-200', open && 'rotate-180')}
+          />
+        </button>
+      )}
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.97 }}
+            role="menu"
+            aria-label={label}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute top-full left-0 mt-2 w-56 rounded-xl bg-white shadow-lg border border-gray-100 overflow-hidden z-50"
+            exit={{ opacity: 0, y: reduceMotion ? 0 : 6, scale: 0.98 }}
+            transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
+            className={cn(
+              'absolute top-full z-50 mt-1 overflow-hidden rounded-2xl border border-[var(--color-border)]',
+              wide ? 'w-[34rem] max-w-[calc(100vw-2rem)]' : 'w-64',
+              'bg-white p-1.5 shadow-[var(--shadow-elevated-3)]',
+              alignRight ? 'right-0' : 'left-0',
+            )}
           >
+            <div className={wide ? 'grid grid-cols-2 gap-0.5' : undefined}>
             {items.map((item) => (
               <Link
                 key={item.href}
+                role="menuitem"
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex flex-col px-4 py-3 hover:bg-blue-50 transition-colors duration-150 group"
+                className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors duration-150 hover:bg-[var(--color-pv-lavender)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-pv-electric)]"
               >
-                <span className="text-sm font-semibold text-gray-800 group-hover:text-[var(--color-primary)]">
-                  {item.label}
+                <span>
+                  <span className="block text-sm font-semibold text-[var(--color-pv-ink)] group-hover:text-[var(--color-pv-primary)]">
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-[var(--color-gray-600)]">
+                    {item.desc}
+                  </span>
                 </span>
-                <span className="text-xs text-gray-400 mt-0.5">
-                  {item.desc}
-                </span>
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="mt-1 shrink-0 text-[var(--color-pv-electric)] opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                />
               </Link>
             ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -118,6 +223,10 @@ export function Navbar() {
   const [scrolled,   setScrolled]   = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === '/';
+  const reduceMotion = useReducedMotion();
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   function isActive(href: string) {
     if (href === '/') return pathname === '/';
@@ -125,14 +234,45 @@ export function Navbar() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const closeMenu = () => { if (desktop.matches) setMobileOpen(false); };
+    desktop.addEventListener('change', closeMenu);
+    return () => desktop.removeEventListener('change', closeMenu);
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        mobileButtonRef.current?.focus();
+      }
+      if (e.key === 'Tab') {
+        const opener = mobileButtonRef.current;
+        const links = mobileMenuRef.current?.querySelectorAll<HTMLAnchorElement>('a[href]');
+        const last = links?.[links.length - 1];
+        if (opener && last && e.shiftKey && document.activeElement === opener) {
+          e.preventDefault();
+          last.focus();
+        } else if (opener && last && !e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          opener.focus();
+        }
+      }
+    }
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
   }, [mobileOpen]);
 
   const closeMobile = () => setMobileOpen(false);
@@ -141,40 +281,42 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'fixed top-0 w-full z-50 transition-all duration-300',
-          scrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-[var(--shadow-sm)]'
-            : 'bg-transparent',
+          'fixed top-0 w-full transition-all duration-300',
+          mobileOpen ? 'z-[60]' : 'z-50',
+          isHome && !scrolled && !mobileOpen
+            ? 'bg-transparent'
+            : 'bg-[var(--color-pv-deep)]/95 backdrop-blur-md ring-1 ring-inset ring-white/10',
+          scrolled && 'shadow-[0_2px_10px_rgba(4,10,42,0.22)]',
         )}
       >
-        <nav className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-
+        <nav
+          aria-label="Primary"
+          className={cn('mx-auto flex h-[72px] w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5 lg:px-8', isHome ? 'max-w-[1328px] lg:px-9' : 'max-w-7xl')}
+        >
           {/* ── Logo ── */}
-          <Link href="/" className="flex items-baseline gap-2 group" onClick={closeMobile}>
-            <span className={cn(
-              'text-2xl font-black tracking-tight transition-colors duration-300',
-              scrolled ? 'text-[var(--color-primary)]' : 'text-white',
-            )}>
-              PassVerse
-            </span>
-            <span className={cn(
-              'text-[10px] font-medium tracking-widest uppercase transition-colors duration-300 hidden lg:block',
-              scrolled ? 'text-[var(--color-gray-400)]' : 'text-white/50',
-            )}>
-              Ìmọ́dòye
-            </span>
+          <Link
+            href="/"
+            className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            onClick={closeMobile}
+            aria-label="PassVerse home"
+            aria-current={isHome ? 'page' : undefined}
+          >
+            <span aria-hidden="true" className="grid size-9 sm:size-10 place-items-center rounded-[11px] bg-gradient-to-br from-[#1766ff] to-[#062dc4] text-xl font-extrabold tracking-tight text-white shadow-md">PV</span>
+            <span className="text-[23px] sm:text-[27px] font-extrabold tracking-tight text-white">PassVerse</span>
           </Link>
 
           {/* ── Desktop Links ── */}
-          <div className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => {
+          <div className="hidden items-center gap-1 xl:flex">
+            {navItems.filter((item) => item.label !== 'Home').map((item) => {
               if (item.type === 'dropdown') {
                 return (
                   <DropdownMenu
                     key={item.label}
-                    label={item.label}
+                    label={item.label === 'Resources' ? 'Free Resources' : item.label}
+                    href={item.href}
+                    wide={item.wide}
                     items={item.items}
-                    scrolled={scrolled}
+                    alignRight={item.alignRight}
                   />
                 );
               }
@@ -185,43 +327,51 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'text-sm font-medium transition-colors duration-200',
-                    scrolled
-                      ? active
-                        ? 'text-[var(--color-primary)] font-semibold'
-                        : 'text-[var(--color-gray-600)] hover:text-[var(--color-primary)]'
-                      : active
-                        ? 'text-white font-semibold underline underline-offset-4 decoration-white/50'
-                        : 'text-white/80 hover:text-white',
+                    'relative flex min-h-11 items-center rounded-full px-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-pv-electric)]',
+                    active ? 'text-white' : 'text-white/90 hover:text-white',
                   )}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'absolute right-3 -bottom-0.5 left-3 h-0.5 rounded-full bg-[var(--color-pv-electric)] transition-opacity duration-200',
+                      active ? 'opacity-100' : 'opacity-0',
+                    )}
+                  />
                 </Link>
               );
             })}
           </div>
 
+          <div className="flex shrink-0 items-center gap-2">
           {/* ── Desktop CTA ── */}
-          <div className="hidden md:block">
-            <Button href={DOWNLOAD_PAGE_URL} size="sm" variant="primary">
-              Download App
-            </Button>
-          </div>
+          <Link
+            href={DOWNLOAD_PAGE_URL}
+            className={cn(
+              'hidden shrink-0 items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-colors duration-200',
+              'rounded-[var(--radius-product-cta)] bg-white text-[var(--color-pv-stage-navy)] hover:bg-[var(--color-pv-lavender)]',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-pv-deep)] xl:inline-flex',
+            )}
+          >
+            Download app
+          </Link>
 
+          <div className={mobileOpen ? "hidden" : "block"}><WhatsAppCTA /></div>
           {/* ── Mobile Hamburger ── */}
           <button
+            ref={mobileButtonRef}
+            type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className={cn(
-              'md:hidden p-2 rounded-lg transition-colors duration-200',
-              scrolled
-                ? 'text-[var(--color-gray-800)] hover:bg-[var(--color-gray-50)]'
-                : 'text-white hover:bg-white/10',
-            )}
+            aria-controls="mobile-navigation"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-pv-electric)] xl:hidden"
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
+          </div>
         </nav>
       </header>
 
@@ -230,77 +380,90 @@ export function Navbar() {
         {mobileOpen && (
           <motion.div
             key="mobile-menu"
-            initial={{ opacity: 0, y: -20 }}
+            ref={mobileMenuRef}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className={cn(
-              'fixed inset-0 z-40 flex flex-col pt-16',
-              'bg-white/95 backdrop-blur-md md:hidden',
-            )}
+            exit={{ opacity: 0, y: reduceMotion ? 0 : -12 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }}
+            className="fixed inset-0 z-[55] flex flex-col bg-[var(--color-pv-deep)] pt-[72px] xl:hidden"
           >
-            <nav className="flex flex-col px-6 pt-8 gap-1">
-              {navItems.map((item, i) => {
+            <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pt-6 pb-4">
+              {navItems.filter((item) => !(item.type === 'link' && item.homepageOnly)).map((item, i) => {
                 if (item.type === 'dropdown') {
                   return (
-                    <div key={item.label} className="mb-2">
-                      <p className="text-xs font-bold uppercase tracking-widest text-gray-400 px-1 py-2">
+                    <div key={item.label} className="mb-5">
+                      <p className="px-1 pb-1 text-[11px] font-bold tracking-[0.18em] text-white/40 uppercase">
                         {item.label}
                       </p>
                       {item.items.map((sub, j) => (
                         <motion.div
                           key={sub.href}
-                          initial={{ opacity: 0, x: -12 }}
+                          initial={{ opacity: 0, x: reduceMotion ? 0 : -12 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.04 * (i + j), duration: 0.25 }}
+                          transition={{ duration: reduceMotion ? 0 : 0.25, delay: reduceMotion ? 0 : 0.04 * (i + j) }}
                         >
                           <Link
                             href={sub.href}
                             onClick={closeMobile}
-                            className="block py-3 px-2 text-lg font-semibold text-gray-800 hover:text-[var(--color-primary)] border-b border-gray-50 transition-colors"
+                            className="flex items-center justify-between gap-3 rounded-xl px-3 py-3.5 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-pv-electric)]"
                           >
-                            {sub.label}
+                            <span>
+                              <span className="block text-base font-semibold text-white">{sub.label}</span>
+                              <span className="mt-0.5 block text-xs text-white/50">{sub.desc}</span>
+                            </span>
+                            <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-white/35" />
                           </Link>
                         </motion.div>
                       ))}
                     </div>
                   );
                 }
+                const active = isActive(item.href);
                 return (
                   <motion.div
                     key={item.label}
-                    initial={{ opacity: 0, x: -12 }}
+                    initial={{ opacity: 0, x: reduceMotion ? 0 : -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.04 * i, duration: 0.25 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.25, delay: reduceMotion ? 0 : 0.04 * i }}
                   >
                     <Link
                       href={item.href}
+                      aria-current={active ? 'page' : undefined}
                       onClick={closeMobile}
-                      className="block py-4 text-xl font-semibold border-b border-gray-100 text-gray-800 hover:text-[var(--color-primary)] transition-colors"
+                      className={cn(
+                        'block rounded-xl px-3 py-3.5 text-lg font-semibold transition-colors',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-pv-electric)]',
+                        active ? 'text-[var(--color-pv-electric)]' : 'text-white hover:bg-white/5',
+                      )}
                     >
                       {item.label}
                     </Link>
                   </motion.div>
                 );
               })}
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.3 }}
-                className="mt-6"
-              >
-                <Button
-                  href={DOWNLOAD_PAGE_URL}
-                  size="lg"
-                  variant="primary"
-                  className="w-full justify-center"
-                  onClick={closeMobile}
-                >
-                  Download App
-                </Button>
-              </motion.div>
             </nav>
+
+            <div className="border-t border-white/10 px-5 py-5">
+              <Link
+                href={DOWNLOAD_PAGE_URL}
+                onClick={closeMobile}
+                className={cn(
+                  'flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--color-pv-electric)] px-6 text-base font-semibold text-white',
+                  'shadow-[var(--shadow-glow)] transition-colors hover:bg-[var(--color-pv-primary)]',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                )}
+              >
+                <Smartphone size={18} aria-hidden="true" />
+                Download for Android
+              </Link>
+              <p className="pt-3 text-center text-xs text-white/45">
+                Free direct download with install guide — no store account needed.
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

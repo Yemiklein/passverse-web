@@ -1,66 +1,65 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { AnimatedSection } from '@/components/ui/AnimatedSection';
-import { SectionWrapper } from '@/components/ui/SectionWrapper';
+import { PREDICTION_DISCLAIMER } from '@/lib/catalogue';
 
 const faqs = [
   {
     question: 'Is PassVerse really free?',
     answer:
-      'Yes, the free plan gives you access to the 3 most recent years of past questions with no credit card required. Download and start practising immediately.',
+      'Yes, the free plan gives you access to the most recent five years of past questions with no credit card required. Download and start practising immediately.',
   },
   {
     question: 'Which exams does PassVerse cover?',
     answer:
-      'PassVerse covers JAMB (UTME), WAEC (WASSCE), GCE (O\'Level), Post-UTME, and NECO — all in one app.',
+      'PassVerse covers JAMB (UTME), WAEC (WASSCE), GCE using relevant WAEC questions, and Post-UTME. NECO preparation is coming soon.',
   },
   {
     question: 'Does it work without internet?',
     answer:
-      'Yes, once you\'ve practised a subject online, questions are saved to your device for offline access. Perfect for areas with poor network coverage.',
+      'Yes, once you\'ve practised a subject online, questions are saved to your device for offline access. Finish a session online to save progress and mistakes.',
   },
   {
     question: 'How does the AI explanation work?',
     answer:
-      'After answering a question, tap "Show Explanation" to get a detailed breakdown of why the answer is correct. Premium users can also ask 3 follow-up questions per answer.',
+      'Built-in explanations help you understand answers while practising. Paid Premium adds AI-generated explanations. AI Pal offers 5 messages a day on Free or complimentary access and 50 on paid Premium. AI features need internet.',
   },
   {
     question: 'How is the score prediction calculated?',
     answer:
-      'PassVerse analyses your accuracy per subject, practice trends and mock exam scores to generate a predicted score range with a confidence level so you know where you stand before exam day.',
+      'Premium uses saved practice averages and trends to estimate subject performance after at least five eligible sessions. ' + PREDICTION_DISCLAIMER,
   },
 ] as const;
 
 function FAQItem({
   question,
   answer,
-  index,
 }: {
   question: string;
   answer: string;
-  index: number;
 }) {
   const [open, setOpen] = useState(false);
   const reduceMotion    = useReducedMotion();
+  const answerId = useId();
 
   return (
-    <AnimatedSection delay={index * 0.08} direction="up">
-      <div className="border-b border-[var(--color-gray-100)]">
+      <div className="rounded-2xl border border-[#e0e7f7] bg-white shadow-[var(--shadow-sm)]">
         <button
+          type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between py-5 text-left gap-4 group"
+          aria-controls={open ? answerId : undefined}
+          className="group flex min-h-14 w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-pv-stage-royal)] sm:px-6"
         >
-          <span className="font-semibold text-[var(--color-gray-900)] group-hover:text-[var(--color-primary)] transition-colors duration-150">
+          <span className="font-semibold text-[var(--color-pv-stage-navy)] transition-colors duration-150 group-hover:text-[var(--color-pv-stage-royal)]">
             {question}
           </span>
           <motion.span
             animate={{ rotate: open ? 180 : 0 }}
             transition={reduceMotion ? { duration: 0 } : { duration: 0.25, ease: 'easeInOut' }}
-            className="flex-shrink-0 text-[var(--color-gray-400)]"
+            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#edf3ff] text-[var(--color-pv-stage-royal)]"
             aria-hidden="true"
           >
             <ChevronDown size={20} />
@@ -71,43 +70,40 @@ function FAQItem({
           {open && (
             <motion.div
               key="answer"
+              id={answerId}
               initial={reduceMotion ? false : { height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: 'easeInOut' }}
               className="overflow-hidden"
             >
-              <p className="pb-5 text-[var(--color-gray-600)] leading-relaxed text-sm">
+              <p className="px-5 pb-5 text-[15px] leading-relaxed text-[#475574] sm:px-6">
                 {answer}
               </p>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-    </AnimatedSection>
   );
 }
 
 export function FAQSection() {
   return (
-    <SectionWrapper>
-      <div className="max-w-2xl mx-auto">
-        <AnimatedSection className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--color-gray-900)] mb-3">
+    <section id="faq" aria-labelledby="faq-title" className="pv-home-section bg-white">
+      <div className="mx-auto max-w-3xl">
+        <div className="mb-7 text-center md:mb-10">
+          <h2 id="faq-title" className="pv-home-heading">
             Frequently Asked Questions
           </h2>
-          <p className="text-[var(--color-gray-600)]">
-            Everything you need to know about PassVerse
-          </p>
-        </AnimatedSection>
+        </div>
 
-        <div>
-          {faqs.map((faq, i) => (
-            <FAQItem key={faq.question} {...faq} index={i} />
+        <div className="grid gap-3">
+          {faqs.map((faq) => (
+            <FAQItem key={faq.question} {...faq} />
           ))}
         </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
 

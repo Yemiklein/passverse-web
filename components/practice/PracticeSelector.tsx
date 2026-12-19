@@ -14,6 +14,8 @@ import {
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
+import { APP_INSTALL_URL } from '@/lib/constants'
+
 const QUIZ_DURATION = 720 // 12 minutes for 10 questions
 
 const J = {
@@ -614,15 +616,15 @@ export default function PracticeSelector() {
                 You just scratched the surface
               </h2>
               <p className="text-sm mb-4" style={{ color: J.textMuted }}>
-                The PassVerse app has 26,675 questions, AI explanations, mock exams, score prediction,
+                The PassVerse app offers past questions, AI Pal, timed mock exams,
                 offline mode and daily streaks.
               </p>
               <ul className="text-left text-sm space-y-1.5 mb-5 inline-block">
                 {[
-                  '26,675 past questions (JAMB, WAEC, NECO, Post-UTME)',
-                  'AI explanations for every answer',
+                  'Past questions (JAMB, WAEC, GCE, Post-UTME)',
+                  'Built-in explanations and AI Pal',
                   'Timed mock exam simulation',
-                  'Score prediction engine',
+                  'Progress analytics',
                   'Daily streaks & leaderboards',
                   'Works offline',
                 ].map(item => (
@@ -633,11 +635,11 @@ export default function PracticeSelector() {
               </ul>
               <div>
                 <a
-                  href="#"
+                  href={APP_INSTALL_URL}
                   className="inline-block rounded-full py-3 px-8 font-bold text-sm text-white hover:opacity-90 transition-opacity"
                   style={{ background: J.accent }}
                 >
-                  Download Free on Google Play
+                  Download Free for Android
                 </a>
               </div>
             </div>

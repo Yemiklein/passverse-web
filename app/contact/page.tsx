@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="pt-24 pb-16 px-4 md:px-8 min-h-screen">
+    <div className="pt-24 pb-16 px-4 md:px-8 min-h-screen">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-10">
           <h1 className="text-4xl font-extrabold text-[var(--color-gray-900)] mb-3">
@@ -52,6 +52,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -79,7 +79,6 @@ export default async function BlogPostPage({ params }: Props) {
 
   const { frontmatter, content } = post;
   const related = getRelatedPosts(slug, frontmatter.category);
-  const bgColor = categoryColors[frontmatter.category] ?? 'bg-[var(--color-gray-100)]';
   const badgeVariant = categoryBadgeVariant[frontmatter.category] ?? 'primary';
 
   const jsonLdArticle = {
@@ -151,7 +150,7 @@ export default async function BlogPostPage({ params }: Props) {
             {/* ── LEFT: main content ── */}
             <article id="article-content">
               {/* Breadcrumb */}
-              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-[var(--color-gray-400)]">
+              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-[#475574]">
                 <ol className="flex flex-wrap items-center gap-1">
                   <li>
                     <Link href="/" className="hover:text-[var(--color-primary)]">
@@ -179,26 +178,18 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Meta row */}
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <Badge variant={badgeVariant}>{frontmatter.category}</Badge>
-                <span className="text-sm text-[var(--color-gray-400)]">
+                <span className="text-sm text-[#475574]">
                   {frontmatter.readTime}
                 </span>
-                <span className="text-sm text-[var(--color-gray-400)]">
+                <span className="text-sm text-[#475574]">
                   {formatDate(frontmatter.date)}
                 </span>
               </div>
 
               {/* Title */}
-              <h1 className="mb-6 text-3xl font-extrabold leading-tight text-[var(--color-gray-900)] md:text-4xl">
+              <h1 className="mb-6 pv-route-heading text-[var(--color-pv-stage-navy)]">
                 {frontmatter.title}
               </h1>
-
-              {/* Cover emoji */}
-              <div
-                className={`mb-6 flex h-28 w-28 items-center justify-center rounded-full text-6xl ${bgColor}`}
-                aria-hidden="true"
-              >
-                {frontmatter.coverEmoji}
-              </div>
 
               {/* Author row */}
               <div className="mb-8 flex items-center gap-3 border-b border-gray-100 pb-8">
@@ -212,14 +203,14 @@ export default async function BlogPostPage({ params }: Props) {
                   <p className="text-sm font-semibold text-[var(--color-gray-900)]">
                     PassVerse Team
                   </p>
-                  <p className="text-xs text-[var(--color-gray-400)]">
+                  <p className="text-xs text-[#475574]">
                     {formatDate(frontmatter.date)}
                   </p>
                 </div>
               </div>
 
               {/* MDX content */}
-              <div className="prose prose-lg prose-gray max-w-none prose-headings:font-bold prose-a:text-[var(--color-primary)] prose-strong:text-[var(--color-gray-900)]">
+              <div className="prose prose-lg prose-gray pv-editorial prose-headings:font-bold prose-a:text-[var(--color-pv-stage-royal)] prose-strong:text-[var(--color-gray-900)]">
                 <MDXRemote source={content} components={MDXComponents} />
               </div>
 
@@ -247,11 +238,11 @@ export default async function BlogPostPage({ params }: Props) {
             <aside className="hidden lg:block">
               <div className="sticky top-24 space-y-6">
                 {/* Download CTA */}
-                <div className="rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] p-6 text-white">
+                <div className="rounded-[var(--radius-pv-feature)] bg-[linear-gradient(125deg,#173ba8,#101e52)] p-6 text-white">
                   <div className="mb-3 text-4xl">📱</div>
                   <h3 className="mb-2 font-bold text-lg">Download PassVerse</h3>
                   <p className="mb-4 text-sm text-blue-100">
-                    Practice past questions on your phone. 26,675 questions, free to download.
+                    Practice past questions on your phone. Free to download.
                   </p>
                   <a
                     href="/download"
@@ -265,7 +256,7 @@ export default async function BlogPostPage({ params }: Props) {
 
                 {/* Related posts */}
                 {related.length > 0 && (
-                  <div className="rounded-xl border border-gray-100 bg-white p-6">
+                  <div className="pv-route-surface p-6">
                     <h3 className="mb-4 font-bold text-[var(--color-gray-900)]">Related Posts</h3>
                     <ul className="space-y-4">
                       {related.map((p) => (
@@ -281,7 +272,7 @@ export default async function BlogPostPage({ params }: Props) {
                               <p className="text-sm font-medium text-[var(--color-gray-900)] leading-snug group-hover:text-[var(--color-primary)] transition-colors line-clamp-2">
                                 {p.title}
                               </p>
-                              <p className="mt-1 text-xs text-[var(--color-gray-400)]">
+                              <p className="mt-1 text-xs text-[#475574]">
                                 {p.readTime}
                               </p>
                             </div>
@@ -293,7 +284,7 @@ export default async function BlogPostPage({ params }: Props) {
                 )}
 
                 {/* Categories */}
-                <div className="rounded-xl border border-gray-100 bg-white p-6">
+                <div className="pv-route-surface p-6">
                   <h3 className="mb-4 font-bold text-[var(--color-gray-900)]">Categories</h3>
                   <ul className="space-y-2">
                     {[
@@ -335,7 +326,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <Link
                       key={p.slug}
                       href={`/blog/${p.slug}`}
-                      className="group flex flex-col rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                      className="group flex flex-col pv-route-surface p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                     >
                       <div
                         className={`mb-4 flex h-14 w-14 items-center justify-center rounded-full text-2xl ${relBg}`}
@@ -349,7 +340,7 @@ export default async function BlogPostPage({ params }: Props) {
                       <h3 className="mb-1 line-clamp-2 font-bold text-sm text-[var(--color-gray-900)] group-hover:text-[var(--color-primary)] transition-colors">
                         {p.title}
                       </h3>
-                      <p className="mt-auto text-xs text-[var(--color-gray-400)]">{p.readTime}</p>
+                      <p className="mt-auto text-xs text-[#475574]">{p.readTime}</p>
                     </Link>
                   );
                 })}

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { EXAMS, SUBJECTS } from '@/lib/pastQuestions';
+import { FeatureHero } from '@/components/features/FeatureHero';
 import { PastQuestionsIndexClient } from './PastQuestionsIndexClient';
 
 export const metadata: Metadata = {
   title: 'Past Questions — JAMB, WAEC, GCE & NECO | PassVerse',
   description:
-    'Free JAMB, WAEC, GCE, NECO and Post-UTME past questions with answers. 26,000+ questions from 2001 to 2025. Practice free on PassVerse.',
+    'Browse examination preparation resources and practise JAMB, WAEC, GCE and Post-UTME with PassVerse. NECO app practice is coming soon.',
   keywords: [
     'JAMB past questions',
     'WAEC past questions',
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Past Questions — JAMB, WAEC, GCE & NECO | PassVerse',
     description:
-      'Free JAMB, WAEC, GCE, NECO and Post-UTME past questions with answers. 26,000+ questions from 2001 to 2025.',
+      'Browse exam preparation resources. JAMB, WAEC, GCE and Post-UTME are available in the app. NECO practice is coming soon.',
     url: 'https://passverse.com.ng/past-questions',
     type: 'website',
   },
@@ -30,21 +31,9 @@ export const metadata: Metadata = {
 
 export default function PastQuestionsPage() {
   return (
-    <main className="pt-20 pb-16">
-      {/* Page header */}
-      <div className="bg-white border-b border-[var(--color-gray-100)]">
-        <div className="max-w-6xl mx-auto px-4 md:px-8 py-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[var(--color-gray-900)] mb-4">
-            Past Questions
-          </h1>
-          <p className="text-lg text-[var(--color-gray-600)] max-w-2xl mx-auto">
-            Practice JAMB, WAEC, GCE, NECO and Post-UTME past questions with detailed answers.
-            Free on the PassVerse app.
-          </p>
-        </div>
-      </div>
-
+    <>
+      <FeatureHero variant="light" layout="centered" title="Past Questions" intro="Browse study resources by exam and subject. Practise JAMB, WAEC, GCE and Post-UTME in the app. NECO app practice is coming soon." />
       <PastQuestionsIndexClient exams={EXAMS} subjects={SUBJECTS} />
-    </main>
+    </>
   );
 }

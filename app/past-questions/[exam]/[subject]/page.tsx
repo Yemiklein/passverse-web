@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!examMeta || !subjectMeta) return { title: 'Not Found' };
 
-  const title       = `${examMeta.label} ${subjectMeta.label} Past Questions (2001-2025) | PassVerse`;
-  const description = `Practice all ${examMeta.label} ${subjectMeta.label} past questions from 2001 to 2025. Detailed answers, AI explanations. Free on PassVerse app.`;
+  const title       = `${examMeta.label} ${subjectMeta.label} Study Resources | PassVerse`;
+  const description = `Explore ${examMeta.label} ${subjectMeta.label} study resources. ${examMeta.appPracticePlanned ? "App practice is coming soon." : "Find available practice packs in PassVerse."}`;
 
   return {
     title,
@@ -114,7 +114,7 @@ export default async function SubjectPage({ params }: Props) {
             {/* Main content */}
             <div>
               {/* Header */}
-              <div className="mb-8">
+              <div className="pv-page-masthead mb-8">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {isPurple ? (
                     <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide bg-purple-100 text-purple-800">
@@ -128,12 +128,11 @@ export default async function SubjectPage({ params }: Props) {
                   <span className="text-2xl" aria-hidden="true">{subjectMeta.icon}</span>
                 </div>
 
-                <h1 className="text-3xl md:text-4xl font-extrabold text-[var(--color-gray-900)] mb-3">
+                <h1 className="pv-route-heading text-[var(--color-pv-stage-navy)] mb-3">
                   {examMeta.label} {subjectMeta.label} Past Questions
                 </h1>
                 <p className="text-[var(--color-gray-600)] text-lg max-w-2xl">
-                  Practice {examMeta.label} {subjectMeta.label} questions from{' '}
-                  {examMeta.yearRange} with detailed answers and AI explanations on the PassVerse app.
+                  Browse {examMeta.label} {subjectMeta.label} study resources. {examMeta.appPracticePlanned ? 'NECO practice in the app is coming soon.' : 'Check the app for available question packs.'}
                 </p>
               </div>
 
@@ -172,15 +171,15 @@ export default async function SubjectPage({ params }: Props) {
               </div>
 
               {/* App download CTA */}
-              <div className="rounded-2xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] p-6 text-white">
+              <div className="rounded-2xl bg-[linear-gradient(120deg,#101e52,#173ba8)] p-6 text-white">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                   <span className="text-4xl flex-shrink-0" aria-hidden="true">📱</span>
                   <div className="flex-1">
                     <p className="font-bold text-lg">
-                      Practice all {subjectMeta.label} questions on PassVerse
+                      Keep practising on PassVerse
                     </p>
                     <p className="text-blue-100 text-sm mt-1">
-                      AI explanations for every answer. Study offline. Free to download.
+                      Read explanations and study from saved packs. Free to download.
                     </p>
                   </div>
                   <a
@@ -199,7 +198,7 @@ export default async function SubjectPage({ params }: Props) {
             <aside className="hidden lg:block">
               <div className="sticky top-24 space-y-6">
                 {/* Exam info card */}
-                <div className="rounded-xl border border-[var(--color-gray-100)] bg-white p-5">
+                <div className="pv-route-surface p-5">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="text-2xl" aria-hidden="true">{examMeta.icon}</span>
                     <div>
@@ -208,14 +207,12 @@ export default async function SubjectPage({ params }: Props) {
                     </div>
                   </div>
                   <p className="text-sm text-[var(--color-gray-600)]">{examMeta.fullName}</p>
-                  <p className="mt-2 text-sm font-semibold text-[var(--color-primary)]">
-                    {examMeta.totalQuestions.toLocaleString()} total questions
-                  </p>
+                  {examMeta.totalQuestions !== null && <p className="mt-2 text-sm font-semibold text-[var(--color-primary)]">{examMeta.totalQuestions.toLocaleString()} questions</p>}
                 </div>
 
                 {/* Related subjects */}
                 {otherSubjects.length > 0 && (
-                  <div className="rounded-xl border border-[var(--color-gray-100)] bg-white p-5">
+                  <div className="pv-route-surface p-5">
                     <h3 className="font-bold text-[var(--color-gray-900)] mb-4 text-sm uppercase tracking-wide">
                       Other {examMeta.label} Subjects
                     </h3>

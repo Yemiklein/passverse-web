@@ -1,0 +1,22 @@
+.figure { width: 100%; max-width: 350px; margin-inline: auto; }
+.stage {
+  display: grid;
+  justify-items: center;
+  padding: 18px 12px 24px;
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 40%, var(--pv-feature-soft, var(--card-rich)) 0%, transparent 72%), #f6f8ff;
+}
+.dark .stage { background: radial-gradient(ellipse, rgb(77 143 255 / 22%), transparent 70%); }
+.device { --device-width: min(100%, 285px); }
+.caption { margin: 12px auto 0; max-width: 34ch; text-align: center; font-size: .8125rem; line-height: 1.45; color: #475574; }
+.dark .caption { color: #dbe7ff; }
+@media (max-width: 639px) {
+  .figure { max-width: min(100%, 300px); }
+  .stage { padding: 12px 10px 18px; border-radius: 24px; }
+  .device { --device-width: min(100%, 240px, calc(100vw - 100px)); }
+}
+
+/* Supporting sections use a more compact phone while the hero keeps its own size. */
+:global(.pv-route-section) .figure { max-width: 290px; }
+:global(.pv-route-section) .stage { padding: 12px 10px 16px; }
+:global(.pv-route-section) .device { --device-width: min(100%, 225px); }

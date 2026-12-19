@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
   },
   {
     heading: '2. Description of Service',
-    body: 'PassVerse is a Nigerian exam preparation application that provides:\n\n• Past question practice for JAMB, WAEC, GCE, NECO, and Post-UTME examinations.\n• Mock exam simulation with timed sessions.\n• AI-powered question explanations (Premium feature).\n• Score prediction based on quiz performance (Premium feature).\n• Gamification features including XP, streaks, badges, and leaderboards.\n• Daily study reminders via push notifications (opt-in).',
+    body: 'PassVerse is a Nigerian exam preparation application that provides:\n\n• Past question practice for JAMB, WAEC, GCE, and Post-UTME examinations. NECO practice is planned.\n• Mock exam simulation with timed sessions.\n• AI-powered question explanations (Premium feature).\n• Score prediction based on quiz performance (Premium feature).\n• Gamification features including XP, streaks, badges, and leaderboards.\n• Daily study reminders via push notifications (opt-in).',
   },
   {
     heading: '3. User Accounts',

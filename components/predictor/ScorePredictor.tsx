@@ -2,10 +2,11 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronDown, CheckCircle, ArrowLeft, Share2, BookOpen, Smartphone } from 'lucide-react';
 import { UNIVERSITIES, type University } from '@/data/cutoffs';
 import { cn } from '@/lib/utils';
+import { PREDICTION_DISCLAIMER } from '@/lib/catalogue';
 
 // ── Subject list ──────────────────────────────────────────────────────────────
 
@@ -54,11 +55,11 @@ interface Rating {
 }
 
 function getRating(score: number): Rating {
-  if (score >= 300) return { label: 'Excellent',          emoji: '🏆', color: 'text-[#4169E1]', borderColor: 'border-[#4169E1]' };
-  if (score >= 250) return { label: 'Very Good',          emoji: '🌟', color: 'text-[#1D9E75]', borderColor: 'border-[#1D9E75]' };
-  if (score >= 200) return { label: 'Good',               emoji: '👍', color: 'text-[#f5a623]', borderColor: 'border-[#f5a623]' };
-  if (score >= 150) return { label: 'Fair',               emoji: '⚠️', color: 'text-[#f59e0b]', borderColor: 'border-[#f59e0b]' };
-  return               { label: 'Needs Improvement',   emoji: '📚', color: 'text-[#e94560]', borderColor: 'border-[#e94560]' };
+  if (score >= 300) return { label: 'Excellent',          emoji: '🏆', color: 'text-blue-700', borderColor: 'border-[#4169E1]' };
+  if (score >= 250) return { label: 'Very Good',          emoji: '🌟', color: 'text-emerald-700', borderColor: 'border-[#1D9E75]' };
+  if (score >= 200) return { label: 'Good',               emoji: '👍', color: 'text-amber-800', borderColor: 'border-[#f5a623]' };
+  if (score >= 150) return { label: 'Fair',               emoji: '⚠️', color: 'text-amber-800', borderColor: 'border-[#f59e0b]' };
+  return               { label: 'Needs Improvement',   emoji: '📚', color: 'text-red-700', borderColor: 'border-[#e94560]' };
 }
 
 // ── Score bar colour ──────────────────────────────────────────────────────────
@@ -96,7 +97,7 @@ function useCountUp(target: number, duration = 1500): number {
 
 function ScoreBar({ score }: { score: number }) {
   return (
-    <div className="mt-1.5 h-1.5 rounded-full bg-[#0f3460] overflow-hidden">
+    <div className="mt-1.5 h-1.5 rounded-full bg-[#e2e9f7] overflow-hidden">
       <motion.div
         className={cn('h-full rounded-full', barColor(score))}
         initial={{ width: 0 }}
@@ -119,24 +120,25 @@ function SubjectRow({
   onChange: (field: 'subject' | 'score', value: string) => void;
 }) {
   const isLocked = index === 0;
-  const scoreNum = parseInt(entry.score, 10);
-  const validScore = !isNaN(scoreNum) && scoreNum >= 0 && scoreNum <= 100;
+  const scoreNum = Number(entry.score);
+  const validScore = entry.score.trim() !== "" && Number.isInteger(scoreNum) && scoreNum >= 0 && scoreNum <= 100;
 
   return (
-    <div className="space-y-1">
-      <div className="flex items-center gap-3">
-        <span className="text-xs text-slate-500 w-16 shrink-0">Subject {index + 1}</span>
+    <div className="space-y-2 rounded-xl border border-[#dfe7f8] bg-[#f7f9ff] p-3 sm:p-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-3">
+        <label htmlFor={`predictor-subject-${index}`} className="col-span-2 text-xs font-semibold text-slate-700">Subject {index + 1}{isLocked ? " · compulsory" : ""}</label>
 
         {/* Subject select */}
         <div className="relative flex-1">
           <select
+            id={`predictor-subject-${index}`}
             value={entry.subject}
             onChange={e => onChange('subject', e.target.value)}
             disabled={isLocked}
             className={cn(
-              'w-full appearance-none rounded-lg px-3 py-2.5 text-sm text-white pr-8',
-              'bg-[#0f3460] border border-[#1e3a5f] focus:outline-none focus:border-[#4169E1] transition-colors',
-              isLocked && 'opacity-70 cursor-not-allowed',
+              'min-h-12 w-full appearance-none rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 pr-8',
+              'bg-white border border-[#647fa9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-colors',
+              isLocked && 'bg-slate-100 text-slate-700 cursor-not-allowed',
             )}
           >
             {SUBJECTS.map(s => (
@@ -145,34 +147,38 @@ function SubjectRow({
                 value={s.value}
                 disabled={s.value !== entry.subject && usedSubjects.has(s.value)}
               >
-                {s.label}{s.compulsory ? ' (compulsory)' : ''}
+                {s.label}
               </option>
             ))}
           </select>
-          <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
+          <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none" size={14} />
         </div>
 
         {/* Score input */}
         <div className="flex items-center gap-2 shrink-0">
           <input
             type="number"
+            aria-label={`Subject ${index + 1} practice score out of 100`}
+            aria-invalid={!!entry.score && !validScore}
+            inputMode="numeric"
+            step={1}
             min={0}
             max={100}
             value={entry.score}
             onChange={e => onChange('score', e.target.value)}
             placeholder="0"
             className={cn(
-              'w-16 rounded-lg px-2 py-2.5 text-sm text-right font-mono text-white',
-              'bg-[#0f3460] border border-[#1e3a5f] focus:outline-none focus:border-[#4169E1] transition-colors',
+              'min-h-12 w-[4.5rem] rounded-xl px-2 py-2.5 text-base text-right font-semibold text-slate-900 tabular-nums',
+              'bg-white border border-[#647fa9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 transition-colors',
               entry.score && !validScore && 'border-[#e94560]',
             )}
           />
-          <span className="text-xs text-slate-500">/100</span>
+          <span className="text-xs text-slate-700">/100</span>
         </div>
       </div>
 
       {/* Progress bar */}
-      {validScore && <ScoreBar score={scoreNum} />}
+      {entry.score && !validScore ? <p className="text-xs font-semibold text-red-700">Enter a whole number from 0 to 100.</p> : validScore && <ScoreBar score={scoreNum} />}
     </div>
   );
 }
@@ -191,7 +197,7 @@ function UniversityGroup({
   if (universities.length === 0) return null;
   return (
     <div>
-      <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+      <h4 className="text-xs font-semibold text-slate-600 uppercase tracking-widest mb-2 flex items-center gap-2">
         <span className="flex-1 h-px bg-[#1e3a5f]" />
         {label}
         <span className="flex-1 h-px bg-[#1e3a5f]" />
@@ -203,19 +209,19 @@ function UniversityGroup({
             <div
               key={u.id}
               className={cn(
-                'flex items-center gap-3 px-4 py-2.5 rounded-lg border text-sm',
+                'flex flex-wrap items-center gap-2 px-3 py-3 rounded-xl border text-sm',
                 isHighlighted
-                  ? 'bg-[#1e3a5f]/60 border-[#4169E1]/40'
-                  : 'bg-[#16213e] border-[#1e3a5f]',
+                  ? 'bg-blue-50 border-blue-200'
+                  : 'bg-white border-[#dfe7f8]',
               )}
             >
-              <CheckCircle size={14} className="text-[#1D9E75] shrink-0" />
-              <span className="font-semibold text-white flex-1">{u.shortName}</span>
-              <span className="text-slate-400 text-xs">{u.name.length > 28 ? u.name.slice(0, 28) + '…' : u.name}</span>
-              <span className="text-slate-400 text-xs tabular-nums ml-auto">Cut-off: {u.generalCutoff}</span>
+              <CheckCircle size={14} className="text-emerald-700 shrink-0" />
+              <span className="font-semibold text-slate-900 flex-1">{u.shortName}</span>
+              <span className="hidden sm:inline text-slate-600 text-xs">{u.name.length > 28 ? u.name.slice(0, 28) + '…' : u.name}</span>
+              <span className="text-slate-700 text-xs tabular-nums ml-auto">Cut-off: {u.generalCutoff}</span>
               <Link
                 href={`/cut-off/${u.id}`}
-                className="text-[#4169E1] hover:underline text-xs shrink-0 ml-2"
+                className="text-blue-700 hover:underline text-xs shrink-0 ml-2"
               >
                 View →
               </Link>
@@ -238,16 +244,19 @@ const INITIAL_ENTRIES: SubjectEntry[] = [
 
 export function ScorePredictor() {
   const [entries, setEntries]     = useState<SubjectEntry[]>(INITIAL_ENTRIES);
+  const reducedMotion = useReducedMotion();
   const [phase, setPhase]         = useState<'input' | 'loading' | 'result'>('input');
   const [result, setResult]       = useState<PredictionResult | null>(null);
   const [toast, setToast]         = useState<string | null>(null);
   const [howOpen, setHowOpen]     = useState(false);
+  const predictionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (predictionTimer.current) clearTimeout(predictionTimer.current); }, []);
 
   // Derived
   const usedSubjects = new Set(entries.map(e => e.subject));
   const allFilled = entries.every(e => {
-    const n = parseInt(e.score, 10);
-    return !isNaN(n) && n >= 0 && n <= 100;
+    const n = Number(e.score);
+    return e.score.trim() !== "" && Number.isInteger(n) && n >= 0 && n <= 100;
   });
 
   function updateEntry(index: number, field: 'subject' | 'score', value: string) {
@@ -258,8 +267,8 @@ export function ScorePredictor() {
     if (!allFilled) return;
     setPhase('loading');
 
-    setTimeout(() => {
-      const scores = entries.map(e => parseInt(e.score, 10));
+    predictionTimer.current = setTimeout(() => {
+      const scores = entries.map(e => Number(e.score));
       const predicted = scores.reduce((a, b) => a + b, 0);
       const lower = Math.round(predicted * 0.9);
       const upper = Math.min(Math.round(predicted * 1.1), 400);
@@ -286,7 +295,7 @@ export function ScorePredictor() {
 
   async function share() {
     if (!result) return;
-    const text = `I scored ${result.predicted}/400 on PassVerse JAMB Score Predictor! ${result.rating.emoji}\nThat puts me in the ${result.rating.label} range.\nTry it yourself: passverse.com.ng/score-predictor`;
+    const text = `My practice-based estimate is ${result.predicted}/400 on PassVerse JAMB Score Predictor. ${result.rating.emoji}\nThat puts me in the ${result.rating.label} range.\nTry it yourself: passverse.com.ng/score-predictor`;
 
     if (typeof navigator !== 'undefined' && navigator.share) {
       try { await navigator.share({ text }); return; } catch { /* fell through */ }
@@ -313,7 +322,7 @@ export function ScorePredictor() {
     : null;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 md:px-0">
+    <div className="mx-auto max-w-3xl">
 
       {/* Toast */}
       <AnimatePresence>
@@ -323,7 +332,7 @@ export function ScorePredictor() {
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#1D9E75] text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg"
+            role="status" className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#087e40] text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg"
           >
             {toast}
           </motion.div>
@@ -342,15 +351,17 @@ export function ScorePredictor() {
             transition={{ duration: 0.3 }}
           >
             {/* How it works accordion */}
-            <div className="mb-6 rounded-xl border border-[#1e3a5f] bg-[#16213e] overflow-hidden">
+            <div className="pv-route-surface mb-6 overflow-hidden">
               <button
                 onClick={() => setHowOpen(v => !v)}
-                className="w-full flex items-center justify-between px-5 py-4 text-sm font-semibold text-slate-200 hover:text-white transition-colors"
+                aria-expanded={howOpen}
+                aria-controls="predictor-how"
+                className="flex min-h-12 w-full items-center justify-between px-5 py-4 text-sm font-semibold text-slate-900 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-700 transition-colors"
               >
                 <span>How does the predictor work?</span>
                 <ChevronDown
                   size={16}
-                  className={cn('text-slate-400 transition-transform duration-200', howOpen && 'rotate-180')}
+                  className={cn('text-slate-600 transition-transform duration-200', howOpen && 'rotate-180')}
                 />
               </button>
               <AnimatePresence>
@@ -361,17 +372,18 @@ export function ScorePredictor() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.25 }}
                     className="overflow-hidden"
+                    id="predictor-how"
                   >
-                    <div className="px-5 pb-5 grid grid-cols-3 gap-4 text-center">
+                    <div className="px-5 pb-5 grid gap-4 sm:grid-cols-3 text-center">
                       {[
                         { icon: '📝', step: '1. Enter Scores', desc: 'Input your practice percentage for each subject' },
                         { icon: '🔮', step: '2. Get Prediction', desc: 'We calculate your estimated JAMB total ±10% variance' },
-                        { icon: '🎓', step: '3. See Universities', desc: 'Discover which universities you qualify for' },
+                        { icon: '🎓', step: '3. See Universities', desc: 'Compare published general cut-off marks' },
                       ].map(item => (
                         <div key={item.step} className="space-y-1.5">
-                          <p className="text-2xl">{item.icon}</p>
-                          <p className="text-xs font-semibold text-white">{item.step}</p>
-                          <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                          <p className="text-2xl" aria-hidden="true">{item.icon}</p>
+                          <p className="text-xs font-semibold text-slate-900">{item.step}</p>
+                          <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                         </div>
                       ))}
                     </div>
@@ -381,8 +393,8 @@ export function ScorePredictor() {
             </div>
 
             {/* Input card */}
-            <div className="rounded-2xl border border-[#1e3a5f] bg-[#16213e] p-6 md:p-8">
-              <p className="text-sm text-slate-400 mb-6">
+            <form className="pv-route-surface p-4 sm:p-7 md:p-8" onSubmit={event => { event.preventDefault(); predict(); }}>
+              <p className="text-base text-slate-700 mb-6">
                 Select your 4 JAMB subjects and enter your practice score (0–100) for each:
               </p>
 
@@ -398,34 +410,34 @@ export function ScorePredictor() {
                 ))}
               </div>
 
-              <p className="mt-5 text-xs text-slate-500 italic">
-                Note: English Language is compulsory for all JAMB UTME candidates.
+              <p className="mt-5 text-sm text-slate-700">
+                English Language is compulsory. Enter a whole-number practice percentage for each of your four subjects.
               </p>
 
               <button
-                onClick={predict}
+                type="submit"
                 disabled={!allFilled || phase === 'loading'}
                 className={cn(
-                  'mt-6 w-full rounded-xl py-4 font-semibold text-white transition-all duration-200 flex items-center justify-center gap-2',
+                  'mt-6 w-full rounded-xl py-4 font-semibold transition-all duration-200 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700',
                   allFilled && phase !== 'loading'
-                    ? 'bg-[#4169E1] hover:bg-[#3457C8] cursor-pointer shadow-lg hover:shadow-[#4169E1]/30'
-                    : 'bg-[#1e3a5f] cursor-not-allowed text-slate-500',
+                    ? 'bg-[#173ba8] hover:bg-[#102b80] text-white cursor-pointer shadow-lg hover:shadow-[#4169E1]/30'
+                    : 'bg-slate-200 cursor-not-allowed text-slate-600',
                 )}
               >
                 {phase === 'loading' ? (
                   <>
                     <motion.span
-                      animate={{ rotate: 360 }}
+                      animate={reducedMotion ? undefined : { rotate: 360 }}
                       transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
                       className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full"
                     />
                     Predicting...
                   </>
                 ) : (
-                  '🔮 Predict My Score →'
+                  'Calculate estimated score →'
                 )}
               </button>
-            </div>
+            </form>
           </motion.div>
         )}
 
@@ -466,7 +478,10 @@ function ResultView({
   onEdit: () => void;
   onShare: () => void;
 }) {
-  const displayed = useCountUp(result.predicted, 1500);
+  const reduced = useReducedMotion();
+  const displayed = useCountUp(result.predicted, reduced ? 1 : 1500);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { resultHeading.current?.focus(); }, []);
   const hasAny = federalUnis.length + stateUnis.length + privateUnis.length > 0;
 
   return (
@@ -482,14 +497,14 @@ function ResultView({
       <div className="flex items-center justify-between">
         <button
           onClick={onEdit}
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-slate-700 hover:text-blue-700 transition-colors"
         >
           <ArrowLeft size={16} />
           Edit Scores
         </button>
         <button
           onClick={onShare}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#4169E1] hover:text-white transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-blue-700 hover:text-blue-700 transition-colors"
         >
           <Share2 size={14} />
           Share My Result
@@ -498,27 +513,27 @@ function ResultView({
 
       {/* Score card */}
       <div className={cn(
-        'rounded-2xl border-2 bg-[#16213e] p-8 text-center',
+        'rounded-2xl border-2 bg-white p-8 text-center',
         result.rating.borderColor,
       )}>
-        <p className="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-4">
-          Your Predicted JAMB Score
-        </p>
-        <p className="text-7xl font-black text-white tabular-nums mb-1">
+        <h2 ref={resultHeading} tabIndex={-1} className="text-sm text-slate-600 uppercase tracking-widest font-semibold mb-4">
+          Your estimated JAMB score
+        </h2>
+        <p aria-label={`${result.predicted} out of 400`} className="text-6xl sm:text-7xl font-black text-slate-900 tabular-nums mb-1">
           {displayed}
-          <span className="text-3xl font-semibold text-slate-500"> / 400</span>
+          <span className="text-3xl font-semibold text-slate-600"> / 400</span>
         </p>
         <p className={cn('text-2xl font-bold mt-2', result.rating.color)}>
           {result.rating.label} {result.rating.emoji}
         </p>
-        <p className="text-slate-400 text-sm mt-2">
-          Likely range: <span className="font-semibold text-white">{result.lower} – {result.upper}</span>
+        <p className="text-slate-600 text-sm mt-2">
+          Illustrative ±10% range: <span className="font-semibold text-slate-900">{result.lower} – {result.upper}</span>
         </p>
       </div>
 
       {/* Subject breakdown */}
-      <div className="rounded-2xl border border-[#1e3a5f] bg-[#16213e] p-6">
-        <h3 className="text-sm font-semibold text-slate-300 mb-4">Subject Breakdown</h3>
+      <div className="rounded-2xl border border-[#dfe7f8] bg-white p-6">
+        <h3 className="text-sm font-semibold text-slate-700 mb-4">Subject Breakdown</h3>
         <div className="space-y-4">
           {result.subjects.map((s, i) => (
             <motion.div
@@ -528,10 +543,10 @@ function ResultView({
               transition={{ duration: 0.35, delay: i * 0.07, ease: 'easeOut' }}
             >
               <div className="flex items-center justify-between text-sm mb-1.5">
-                <span className="text-slate-300 font-medium">{s.label}</span>
-                <span className="text-white font-bold tabular-nums">{s.score}/100</span>
+                <span className="text-slate-700 font-medium">{s.label}</span>
+                <span className="text-slate-900 font-bold tabular-nums">{s.score}/100</span>
               </div>
-              <div className="h-2 rounded-full bg-[#0f3460] overflow-hidden">
+              <div className="h-2 rounded-full bg-[#e2e9f7] overflow-hidden">
                 <motion.div
                   className={cn('h-full rounded-full', barColor(s.score))}
                   initial={{ width: 0 }}
@@ -545,11 +560,11 @@ function ResultView({
       </div>
 
       {/* University matches */}
-      <div className="rounded-2xl border border-[#1e3a5f] bg-[#16213e] p-6">
-        <h3 className="text-sm font-semibold text-slate-300 mb-1">
-          Universities You Likely Qualify For
+      <div className="rounded-2xl border border-[#dfe7f8] bg-white p-6">
+        <h3 className="text-sm font-semibold text-slate-700 mb-1">
+          Universities with general cut-offs at or below your estimate
         </h3>
-        <p className="text-xs text-slate-500 mb-5">Based on predicted score of {result.predicted}</p>
+        <p className="text-xs text-slate-600 mb-5">Reference marks only. Admission depends on course, institution and other requirements.</p>
 
         {hasAny ? (
           <div className="space-y-5">
@@ -560,19 +575,19 @@ function ResultView({
         ) : (
           <div className="text-center py-6">
             <p className="text-2xl mb-2">📚</p>
-            <p className="text-slate-300 font-semibold mb-1">Keep pushing!</p>
-            <p className="text-slate-400 text-sm">
-              Your predicted score is below 140. With consistent practice, you can reach the required cut-off for admission.
+            <p className="text-slate-700 font-semibold mb-1">Keep pushing!</p>
+            <p className="text-slate-600 text-sm">
+              Your estimate is below the available general reference cut-offs. Keep practising and check each institution’s published requirements.
             </p>
           </div>
         )}
 
         {/* Gap hint */}
         {nextTier && (
-          <div className="mt-4 rounded-lg border border-amber-700/40 bg-amber-900/20 px-4 py-3 flex gap-2.5">
-            <span className="text-amber-400 shrink-0">⚠️</span>
-            <p className="text-amber-200 text-xs leading-relaxed">
-              You need <span className="font-bold">{nextTier.generalCutoff - result.predicted} more marks</span> to qualify for{' '}
+          <div className="mt-4 rounded-lg border border-amber-700/40 bg-amber-50 px-4 py-3 flex gap-2.5">
+            <span className="text-amber-700 shrink-0">⚠️</span>
+            <p className="text-amber-900 text-xs leading-relaxed">
+              You need <span className="font-bold">{nextTier.generalCutoff - result.predicted} more marks</span> to reach the general reference cut-off for{' '}
               <span className="font-bold">{nextTier.shortName}</span> (cut-off: {nextTier.generalCutoff}).
             </p>
           </div>
@@ -580,22 +595,22 @@ function ResultView({
       </div>
 
       {/* CTA */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#16213e] to-[#0f3460] border border-[#1e3a5f] p-6 text-center">
+      <div className="rounded-2xl bg-gradient-to-br from-[#101e52] to-[#173ba8] border border-[#dfe7f8] p-6 text-center">
         <p className="text-lg font-bold text-white mb-1">Want to improve your score?</p>
-        <p className="text-slate-400 text-sm mb-5">
-          Practice past questions in CBT mode on PassVerse
+        <p className="text-blue-100 text-sm mb-5">
+          Practise past questions in CBT mode on PassVerse
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/practice"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4169E1] hover:bg-[#3457C8] text-white font-semibold px-6 py-3 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#173ba8] hover:bg-[#102b80] text-white font-semibold px-6 py-3 transition-colors"
           >
             <BookOpen size={16} />
             Practice Now
           </Link>
           <a
-            href="#download"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1e3a5f] bg-[#16213e] hover:border-[#4169E1] text-slate-200 hover:text-white font-semibold px-6 py-3 transition-all"
+            href="/download"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dfe7f8] bg-white hover:border-[#4169E1] text-slate-800 hover:bg-blue-50 font-semibold px-6 py-3 transition-all"
           >
             <Smartphone size={16} />
             Download the App
@@ -605,9 +620,7 @@ function ResultView({
 
       {/* Disclaimer */}
       <p className="text-xs text-slate-600 text-center leading-relaxed px-4">
-        This prediction is based on your practice performance and is intended as a guide only.
-        Actual JAMB scores depend on exam conditions, question difficulty, and other factors.
-        Use this tool to identify areas for improvement.
+        {PREDICTION_DISCLAIMER} Actual admission depends on the institution and course requirements.
       </p>
     </motion.div>
   );

@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: "About PassVerse — Nigeria's Exam Prep App | Ìmọ́dòye",
   description:
-    'PassVerse (Ìmọ́dòye) is a Nigerian exam prep app built by a solo developer for JAMB, WAEC and Post-UTME students. 26,000+ past questions, AI explanations, built in Nigeria.',
+    'PassVerse (Ìmọ́dòye) is a Nigerian exam prep app built by a solo developer for JAMB, WAEC and Post-UTME students. Past questions, AI Pal and offline learning, built in Nigeria.',
   keywords: ['PassVerse about', 'Ìmọ́dòye', 'Nigerian exam prep app', 'JAMB app developer', 'about PassVerse'],
   alternates: {
     canonical: 'https://passverse.com.ng/about',
@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: '26,000+', label: 'Questions in our database' },
-  { value: '16',      label: 'Subjects covered' },
-  { value: '25',      label: 'Years of past questions (2001–2025)' },
-  { value: '5',       label: 'Exam types supported' },
+  { value: 'JAMB', label: 'UTME preparation' },
+  { value: 'WAEC', label: 'WASSCE preparation' },
+  { value: 'GCE', label: 'O’Level practice' },
+  { value: 'Post-UTME', label: 'University-specific practice' },
 ];
 
 const VALUES = [
@@ -44,7 +44,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <div>
 
       {/* ── Hero ── */}
       <section className="bg-gradient-to-br from-[var(--color-gray-900)] via-[#1a2f7a] to-[var(--color-primary-dark)] text-white pt-32 pb-24 px-4 md:px-8">
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <span aria-hidden="true">📚</span>
             PassVerse · Ìmọ́dòye
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+          <h1 className="pv-route-heading leading-tight mb-6">
             Built for Nigerian Students,<br />
             By a Nigerian Developer
           </h1>
@@ -70,15 +70,15 @@ export default function AboutPage() {
           <h2 className="text-3xl font-extrabold text-[var(--color-gray-900)] text-center mb-8">
             Our Mission
           </h2>
-          <blockquote className="text-2xl md:text-3xl font-bold text-[var(--color-primary)] text-center leading-relaxed mb-12 px-4 border-l-4 border-[var(--color-primary)] pl-6 text-left">
-            "To make world-class exam preparation accessible to every Nigerian student preparing
-            for JAMB, WAEC and beyond."
-          </blockquote>
+            <blockquote className="text-2xl md:text-3xl font-bold text-[var(--color-primary)] text-center leading-relaxed mb-12 px-4 border-l-4 border-[var(--color-primary)] pl-6 text-left">
+              &ldquo;To make world-class exam preparation accessible to every Nigerian student preparing
+              for JAMB, WAEC and beyond.&rdquo;
+            </blockquote>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {VALUES.map(({ icon, title, body }) => (
               <div
                 key={title}
-                className="rounded-2xl border border-[var(--color-gray-100)] bg-[var(--color-gray-50)] p-6 text-center"
+                className="rounded-[var(--radius-pv-feature)] border border-[#dbe5fa] bg-[var(--color-pv-section-ice)] p-6 text-center"
               >
                 <span className="text-4xl mb-4 block" aria-hidden="true">{icon}</span>
                 <h3 className="text-lg font-bold text-[var(--color-gray-900)] mb-2">{title}</h3>
@@ -114,10 +114,7 @@ export default function AboutPage() {
               <em>&ldquo;Will this help a student in Kano, Lagos or Enugu pass their exam?&rdquo;</em>
             </p>
             <p>
-              Today, PassVerse covers{' '}
-              <strong className="text-[var(--color-gray-900)]">26,000+ past questions</strong> across
-              JAMB, WAEC, GCE, NECO and Post-UTME, with AI explanations and a score prediction engine
-              that helps students know exactly where they stand before exam day.
+              Today, PassVerse supports past-question practice for JAMB, WAEC, GCE and Post-UTME, with built-in explanations, AI Pal, study planning and progress analytics. NECO preparation is coming soon.
             </p>
           </div>
         </div>
@@ -127,12 +124,12 @@ export default function AboutPage() {
       <section className="bg-white py-20 px-4 md:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-extrabold text-[var(--color-gray-900)] text-center mb-12">
-            By the Numbers
+            Examination preparation
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {STATS.map(({ value, label }) => (
               <div key={label} className="text-center">
-                <p className="text-4xl md:text-5xl font-extrabold text-[var(--color-primary)] mb-2">
+                <p className="pv-route-heading text-[var(--color-primary)] mb-2">
                   {value}
                 </p>
                 <p className="text-sm text-[var(--color-gray-600)] leading-snug">{label}</p>
@@ -148,7 +145,7 @@ export default function AboutPage() {
           <h2 className="text-3xl font-extrabold text-[var(--color-gray-900)] mb-10">
             The Team
           </h2>
-          <div className="rounded-2xl border border-[var(--color-gray-100)] bg-white p-8">
+          <div className="pv-route-surface p-8">
             <div
               className="w-20 h-20 rounded-full bg-[var(--color-primary)] text-white text-3xl font-extrabold flex items-center justify-center mx-auto mb-4"
               aria-hidden="true"
@@ -187,7 +184,7 @@ export default function AboutPage() {
               { icon: '🏫', label: 'Schools & Partnerships', email: 'schools@passverse.com.ng' },
             ].map(({ icon, label, email }) => (
               <a
-                key={email}
+                key={label}
                 href={`mailto:${email}`}
                 className="rounded-xl border border-[var(--color-gray-100)] bg-[var(--color-gray-50)] p-5 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-light)] transition-all duration-200 block text-center group"
               >
@@ -229,6 +226,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

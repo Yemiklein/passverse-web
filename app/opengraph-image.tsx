@@ -25,7 +25,7 @@ export default function Image() {
           Nigeria&apos;s #1 JAMB, WAEC &amp; Post-UTME Exam Prep App
         </div>
         <div style={{ fontSize: 20, color: '#60A5FA', textAlign: 'center' }}>
-          26,000+ Past Questions · AI Explanations · Score Prediction
+          Past Questions · AI Pal · Offline Study
         </div>
       </div>
     ),

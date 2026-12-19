@@ -1,0 +1,31 @@
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.step { position: relative; min-width: 0; }
+.link { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; border-radius: 22px; padding: 10px; }
+.link:focus-visible { outline: 3px solid var(--color-pv-stage-royal); outline-offset: 3px; }
+.art { position: relative; display: grid; place-items: center; width: 152px; height: 152px; border-radius: 50%; box-shadow: inset 0 1px 3px rgb(255 255 255 / 70%); }
+.illustration { width: 130px; height: auto; filter: drop-shadow(0 8px 7px rgb(26 42 90 / 15%)); transition: transform 180ms ease; }
+.copy { display: flex; flex-direction: column; flex: 1; margin-top: 20px; }
+.copy h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.18; color: var(--color-pv-stage-navy); }
+.copy p { margin-top: 10px; line-height: 1.5; color: #475574; }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-top: 14px; margin-top: auto; min-height: 44px; font-weight: 700; font-size: .875rem; color: var(--color-pv-stage-royal); }
+.connector { position: absolute; top: 78px; left: calc(100% - 3px); width: 34px; color: #7897e6; display: grid; place-items: center; pointer-events: none; }
+.connector::before { content: ''; position: absolute; width: 100%; height: 1px; background: #acc2f7; z-index: -1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .link:hover .illustration { transform: translateY(-4px); } }
+@media (max-width: 1023px) {
+  .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+  .step:nth-child(2) .connector { display: none; }
+  .connector { width: 26px; }
+}
+@media (max-width: 639px) {
+  .journey { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .step { padding-bottom: 22px; }
+  .step:last-child { padding-bottom: 0; }
+  .step:not(:last-child)::after { content: ''; position: absolute; left: 42px; top: 102px; bottom: 4px; width: 2px; border-radius: 99px; background: #b7cafd; }
+  .link { flex-direction: row; text-align: left; align-items: flex-start; padding: 4px 0; gap: 18px; }
+  .art { width: 86px; height: 86px; flex-shrink: 0; }
+  .illustration { width: 76px; }
+  .copy { margin-top: 3px; }
+  .copy p { margin-top: 7px; font-size: .9rem; }
+  .action { justify-content: flex-start; padding-top: 6px; }
+  .connector { display: none; }
+}

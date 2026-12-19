@@ -2,20 +2,10 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/Badge';
 import type { BlogPost } from '@/lib/blog';
 
 const CATEGORIES = ['All', 'JAMB', 'WAEC', 'Study Tips', 'GCE', 'News'] as const;
-
-const categoryColors: Record<string, string> = {
-  JAMB: 'bg-[var(--color-primary-light)]',
-  WAEC: 'bg-[var(--color-teal-light)]',
-  'Study Tips': 'bg-[var(--color-amber-light)]',
-  GCE: 'bg-[var(--color-coral-light)]',
-  News: 'bg-[var(--color-gray-100)]',
-  General: 'bg-[var(--color-gray-100)]',
-};
 
 const categoryBadgeVariant: Record<string, 'primary' | 'teal' | 'amber' | 'coral'> = {
   JAMB: 'primary',
@@ -32,45 +22,31 @@ function formatDate(dateStr: string) {
   });
 }
 
-function PostCard({ post, index }: { post: BlogPost; index: number }) {
-  const bgColor = categoryColors[post.category] ?? 'bg-[var(--color-gray-100)]';
+function PostCard({ post }: { post: BlogPost }) {
   const badgeVariant = categoryBadgeVariant[post.category] ?? 'primary';
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="group flex flex-col rounded-xl border border-gray-100 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-    >
-      <Link href={`/blog/${post.slug}`} className="flex flex-col flex-1 p-6">
-        {/* Cover emoji circle */}
-        <div
-          className={`mb-4 flex h-16 w-16 items-center justify-center rounded-full text-3xl ${bgColor}`}
-          aria-hidden="true"
-        >
-          {post.coverEmoji}
-        </div>
-
+    <article className="group pv-route-surface flex flex-col transition-shadow hover:shadow-[var(--shadow-elevated-2)]">
+      <Link href={`/blog/${post.slug}`} className="flex flex-1 flex-col rounded-[var(--radius-pv-feature)] p-6 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--color-pv-stage-royal)]">
         <Badge variant={badgeVariant} className="mb-3 self-start">
           {post.category}
         </Badge>
 
-        <h3 className="mb-2 line-clamp-2 font-bold text-[var(--color-gray-900)] leading-snug group-hover:text-[var(--color-primary)] transition-colors">
+        <h3 className="mb-2 text-lg font-extrabold tracking-tight text-[var(--color-gray-900)] leading-snug group-hover:text-[var(--color-primary)] transition-colors">
           {post.title}
         </h3>
 
-        <p className="mb-4 line-clamp-2 flex-1 text-sm text-[var(--color-gray-600)]">
+        <p className="mb-4 flex-1 text-sm text-[var(--color-gray-600)]">
           {post.description}
         </p>
 
-        <div className="flex items-center justify-between text-xs text-[var(--color-gray-400)]">
+        <div className="flex items-center justify-between text-xs text-[#475574]">
           <span>{post.readTime}</span>
           <span>{formatDate(post.date)}</span>
           <span className="font-medium text-[var(--color-primary)]">Read more →</span>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }
 
@@ -97,7 +73,7 @@ export function BlogClient({ posts }: { posts: BlogPost[] }) {
               aria-selected={isActive}
               aria-label={`Filter by ${cat}`}
               onClick={() => setActiveCategory(cat)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 cursor-pointer
+              className={`min-h-11 rounded-xl px-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 text-sm font-medium transition-all duration-200 cursor-pointer
                 ${
                   isActive
                     ? 'bg-[var(--color-primary)] text-white shadow-sm'
@@ -112,13 +88,13 @@ export function BlogClient({ posts }: { posts: BlogPost[] }) {
 
       {/* Posts grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((post, i) => (
-          <PostCard key={post.slug} post={post} index={i} />
+        {filtered.map((post) => (
+          <PostCard key={post.slug} post={post} />
         ))}
       </div>
 
       {filtered.length === 0 && (
-        <p className="py-12 text-center text-[var(--color-gray-400)]">
+        <p className="py-12 text-center text-[#475574]">
           No articles in this category yet. Check back soon.
         </p>
       )}

@@ -3,7 +3,6 @@ import { X, Camera, Globe, Smartphone } from 'lucide-react';
 import {
   APP_INSTALL_URL,
   SUPPORT_WHATSAPP_URL,
-  QUESTION_COUNT_DISPLAY,
 } from '@/lib/constants';
 
 const companyLinks = [
@@ -11,6 +10,9 @@ const companyLinks = [
   { label: 'Blog',          href: '/blog' },
   { label: 'Pricing',       href: '/pricing' },
   { label: 'Contact',       href: '/contact' },
+  { label: 'Education Partners', href: '/partners' },
+  { label: 'Free Resources', href: '/resources' },
+  { label: 'JAMB Novels', href: '/resources/jamb-novels' },
 ];
 
 const pastQuestionsLinks = [
@@ -19,6 +21,15 @@ const pastQuestionsLinks = [
   { label: 'WAEC Biology',      href: '/past-questions/waec/biology' },
   { label: 'WAEC Mathematics',  href: '/past-questions/waec/mathematics' },
   { label: 'JAMB Economics',    href: '/past-questions/jamb/economics' },
+];
+
+const featuresLinks = [
+  { label: 'All features',      href: '/features' },
+  { label: 'How it works', href: '/how-it-works' },
+  { label: 'Exam coverage',     href: '/features#exam-coverage' },
+  { label: 'Offline Learning',  href: '/features/offline-learning' },
+  { label: 'Mistake Notebook',  href: '/features/mistake-notebook' },
+  { label: 'AI Pal',            href: '/features/ai-pal' },
 ];
 
 const legalLinks = [
@@ -34,23 +45,23 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-gray-900)] text-white">
+    <footer className="bg-[var(--color-pv-stage-navy)] text-white">
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-16">
 
         {/* ── Five-column grid ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10 mb-12">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-9 mb-12 sm:gap-10 lg:grid-cols-6">
 
           {/* Col 1 — Brand (spans 2 on md) */}
-          <div className="md:col-span-2 flex flex-col gap-4">
-            <div>
-              <p className="text-2xl font-extrabold tracking-tight text-white">PassVerse</p>
-              <p className="text-xs font-medium tracking-widest uppercase text-white/50 mt-0.5">
+          <div className="col-span-2 flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="grid size-10 place-items-center rounded-[11px] bg-gradient-to-br from-[#1766ff] to-[#062dc4] text-xl font-extrabold tracking-tight text-white">PV</span>
+              <div><p className="text-2xl font-extrabold tracking-tight text-white">PassVerse</p>
+              <p className="text-xs font-medium tracking-widest uppercase text-white/70 mt-0.5">
                 Ìmọ́dòye
-              </p>
+              </p></div>
             </div>
-            <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Nigeria&apos;s smartest exam prep app. Master JAMB, WAEC, GCE and Post-UTME
-              with AI-powered explanations and {QUESTION_COUNT_DISPLAY} past questions.
+            <p className="text-sm text-white/75 leading-relaxed max-w-xs">
+              Prepare for JAMB, WAEC, GCE and Post-UTME with past-question practice, AI Pal and offline study tools.
             </p>
 
             {/* Social icons */}
@@ -84,7 +95,7 @@ export function Footer() {
 
           {/* Col 2 — Company */}
           <div>
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-5">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/70 mb-5">
               Company
             </h3>
             <ul className="flex flex-col gap-3">
@@ -100,7 +111,7 @@ export function Footer() {
 
           {/* Col 3 — Past Questions */}
           <div>
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-5">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/70 mb-5">
               Past Questions
             </h3>
             <ul className="flex flex-col gap-3">
@@ -114,9 +125,25 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4 — Support & Legal */}
+          {/* Col 4 — Features */}
           <div>
-            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-5">
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/70 mb-5">
+              Features
+            </h3>
+            <ul className="flex flex-col gap-3">
+              {featuresLinks.map(({ label, href }) => (
+                <li key={label}>
+                  <Link href={href} className="text-sm text-white/70 hover:text-white transition-colors duration-150">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 5 — Support & Legal */}
+          <div>
+            <h3 className="text-xs font-semibold tracking-widest uppercase text-white/70 mb-5">
               Support &amp; Legal
             </h3>
             <ul className="flex flex-col gap-3 mb-5">
@@ -139,12 +166,12 @@ export function Footer() {
               </li>
             </ul>
             <div>
-              <p className="text-xs font-semibold tracking-widest uppercase text-white/40 mb-2">
+              <p className="text-xs font-semibold tracking-widest uppercase text-white/70 mb-2">
                 Email Support
               </p>
               <a
                 href="mailto:support@passverse.com.ng"
-                className="text-sm text-[var(--color-primary-light)] hover:text-white transition-colors duration-150"
+                className="text-sm [overflow-wrap:anywhere] text-[var(--color-primary-light)] hover:text-white transition-colors duration-150"
               >
                 support@passverse.com.ng
               </a>
@@ -154,10 +181,10 @@ export function Footer() {
 
         {/* ── Bottom bar ── */}
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/40 text-center sm:text-left">
+          <p className="text-xs text-white/70 text-center sm:text-left">
             &copy; {new Date().getFullYear()} PassVerse (Ìmọ́dòye). All rights reserved.
           </p>
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/70">
             Made with ❤️ in Nigeria 🇳🇬
           </p>
         </div>

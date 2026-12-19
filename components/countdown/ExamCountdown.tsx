@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ArrowRight, CalendarDays } from 'lucide-react';
 import { EXAM_DATES, UPCOMING_EXAMS, type ExamDate } from '@/data/examDates';
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -71,31 +72,9 @@ function ClockDisplay({ hours, minutes, seconds }: { hours: number; minutes: num
   );
 }
 
-// Skeleton shown server-side to avoid hydration mismatch
-function CardSkeleton() {
-  return (
-    <div className="rounded-xl bg-[#16213e] border border-[#1e3a5f] p-5 animate-pulse">
-      <div className="h-4 w-24 bg-[#1e3a5f] rounded mb-3" />
-      <div className="h-12 w-16 bg-[#1e3a5f] rounded mb-2" />
-      <div className="h-4 w-20 bg-[#1e3a5f] rounded mb-4" />
-      <div className="h-8 w-36 bg-[#1e3a5f] rounded mb-4" />
-      <div className="h-8 w-28 bg-[#1e3a5f] rounded" />
-    </div>
-  );
-}
-
-function CompactSkeleton() {
-  return (
-    <div className="flex gap-4 py-4 px-6 animate-pulse">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="flex items-center gap-3">
-          <div className="h-4 w-16 bg-[#1e3a5f] rounded" />
-          <div className="h-6 w-10 bg-[#1e3a5f] rounded" />
-        </div>
-      ))}
-    </div>
-  );
-}
+// ── Skeleton shown server-side to avoid hydration mismatch ──
+// Removed: server and client now render identical content,
+// so skeleton-only-if-unmounted was dropped to avoid hydration mismatch.
 
 // ── Ongoing card (WAEC overall) ───────────────────────────────────────────────
 
@@ -165,7 +144,7 @@ function CountdownCard({ exam, index }: { exam: ExamDate; index: number }) {
     return () => clearInterval(id);
   }, [exam.date]);
 
-  const regTime = exam.registrationDeadline ? getTimeRemaining(exam.registrationDeadline) : null;
+  const regTime = exam.registrationDeadline && exam.verified ? getTimeRemaining(exam.registrationDeadline) : null;
   const isExpired = time.total <= 0;
   const isUrgent = !isExpired && time.days <= 7;
   const daysColor = isExpired ? '#64748b' : getDaysColor(time.days);
@@ -209,6 +188,8 @@ function CountdownCard({ exam, index }: { exam: ExamDate; index: number }) {
 
         {isExpired ? (
           <p className="text-[#64748b] text-sm mb-4">Exam completed</p>
+        ) : !exam.verified ? (
+          <p className="text-[#64748b] text-sm mb-4">Date to be confirmed — check official JAMB channels</p>
         ) : (
           <>
             {/* Days */}
@@ -282,9 +263,9 @@ function CompactStrip() {
   const exams = UPCOMING_EXAMS.slice(0, 3);
 
   return (
-    <div className="w-full bg-[#0f172a] border-t border-b border-[#1e3a5f]">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        <div className="flex flex-wrap items-center gap-0 divide-x divide-[#1e3a5f]">
+    <div className="w-full border-b border-[#dbe5fc] bg-[#edf3ff] px-4 md:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
           {exams.map((exam, i) => {
             const t = times[i];
             const isOngoing = exam.status === 'ongoing';
@@ -292,21 +273,23 @@ function CompactStrip() {
               <Link
                 key={exam.id}
                 href="/countdown"
-                className="flex items-center gap-3 px-5 py-4 hover:bg-[#16213e] transition-colors group flex-1 min-w-[160px]"
-                aria-label={`${exam.name}: ${isOngoing ? 'ongoing' : `${t.days} days remaining`}`}
+                className="group flex min-w-[150px] flex-1 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-pv-stage-royal)] sm:px-3"
+                aria-label={`${exam.name}: ${isOngoing ? 'ongoing' : exam.verified ? `${t.days} days remaining` : 'date to be confirmed'}`}
               >
-                <span className="text-lg flex-shrink-0" aria-hidden="true">{exam.icon}</span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-[var(--color-pv-stage-royal)]"><CalendarDays size={21} aria-hidden="true" /></span>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold truncate" style={{ color: exam.color }}>
-                    {exam.shortName}
+                  <p className="text-xs font-semibold text-[#475574]">
+                    {exam.name}
                   </p>
                   {isOngoing ? (
                     <div className="flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1D9E75] animate-pulse flex-shrink-0" />
                       <span className="text-xs text-[#1D9E75] font-semibold">ONGOING</span>
                     </div>
+                  ) : !exam.verified ? (
+                    <p className="text-sm font-medium text-[#475574]">Date to be confirmed</p>
                   ) : (
-                    <p className="text-sm font-bold text-white">
+                    <p className="text-sm font-bold text-[var(--color-pv-stage-navy)]">
                       {t.days > 0
                         ? `${t.days}d ${pad(t.hours)}h`
                         : t.total > 0
@@ -321,9 +304,9 @@ function CompactStrip() {
 
           <Link
             href="/countdown"
-            className="flex items-center gap-1.5 px-5 py-4 text-xs font-semibold text-[#64748b] hover:text-[#4169E1] transition-colors whitespace-nowrap"
+            className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[var(--color-pv-stage-royal)] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-pv-stage-royal)] sm:px-4"
           >
-            All countdowns →
+            All countdowns <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -334,24 +317,8 @@ function CompactStrip() {
 // ── Main export ───────────────────────────────────────────────────────────────
 
 export function ExamCountdown({ compact = false }: Props) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   if (compact) {
-    if (!mounted) return <CompactSkeleton />;
     return <CompactStrip />;
-  }
-
-  // Full widget
-  if (!mounted) {
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {[0, 1, 2, 3, 4].map((i) => <CardSkeleton key={i} />)}
-      </div>
-    );
   }
 
   return (
