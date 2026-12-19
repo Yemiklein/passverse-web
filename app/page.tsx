@@ -3,17 +3,16 @@ import { HeroSection }        from '@/components/sections/HeroSection';
 import { ExamCountdown }      from '@/components/countdown/ExamCountdown';
 import { StatsSection }       from '@/components/sections/StatsSection';
 import { FeaturesSection }    from '@/components/sections/FeaturesSection';
+import { DeviceShowcaseSection } from '@/components/sections/DeviceShowcaseSection';
 import { HowItWorksSection }  from '@/components/sections/HowItWorksSection';
-import { TestimonialsSection }from '@/components/sections/TestimonialsSection';
 import { PricingSection }     from '@/components/sections/PricingSection';
 import { DownloadCTASection } from '@/components/sections/DownloadCTASection';
 import { FAQSection }         from '@/components/sections/FAQSection';
-import { QUESTION_COUNT_DISPLAY } from '@/lib/constants';
 
-const HOME_DESCRIPTION = `Practice ${QUESTION_COUNT_DISPLAY} JAMB, WAEC, NECO, GCE and Post-UTME past questions with AI explanations. Free Nigerian exam prep app. Download on Android.`;
+const HOME_DESCRIPTION = `Practise JAMB, WAEC, GCE and Post-UTME past questions, learn with AI Pal and study offline. Free Nigerian exam prep app. Download on Android.`;
 
 export const metadata: Metadata = {
-  title:       "PassVerse — Nigeria's #1 JAMB, WAEC & Post-UTME Exam Prep App",
+  title:       "PassVerse — JAMB, WAEC & Post-UTME Exam Prep App",
   description: HOME_DESCRIPTION,
   keywords: [
     'JAMB past questions',
@@ -24,13 +23,12 @@ export const metadata: Metadata = {
     'Ìmọ́dòye',
     'Post-UTME past questions',
     'GCE past questions',
-    'NECO past questions',
   ],
   alternates: {
     canonical: 'https://passverse.com.ng',
   },
   openGraph: {
-    title:       "PassVerse — Nigeria's #1 JAMB, WAEC & Post-UTME Exam Prep App",
+    title:       "PassVerse — JAMB, WAEC & Post-UTME Exam Prep App",
     description: HOME_DESCRIPTION,
     url:         'https://passverse.com.ng',
     siteName:    'PassVerse',
@@ -45,7 +43,7 @@ const organizationJsonLd = {
   name: 'PassVerse',
   alternateName: 'Ìmọ́dòye',
   url: 'https://passverse.com.ng',
-  logo: 'https://passverse.com.ng/icon.png',
+  logo: 'https://passverse.com.ng/logo.png',
   contactPoint: {
     '@type': 'ContactPoint',
     email: 'support@passverse.com.ng',
@@ -61,7 +59,7 @@ const appJsonLd = {
   '@type': 'MobileApplication',
   name: 'PassVerse',
   alternateName: 'Ìmọ́dòye',
-  description: "Nigeria's #1 exam prep app for JAMB, WAEC, GCE, NECO and Post-UTME",
+  description: 'PassVerse exam prep app for JAMB, WAEC, GCE and Post-UTME',
   operatingSystem: 'Android',
   applicationCategory: 'EducationApplication',
   offers: {
@@ -80,13 +78,13 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }} />
       <HeroSection />
       <ExamCountdown compact={true} />
-      <StatsSection />
       <FeaturesSection />
+      <DeviceShowcaseSection />
       <HowItWorksSection />
-      <TestimonialsSection />
+      <StatsSection />
       <PricingSection />
-      <DownloadCTASection />
       <FAQSection />
+      <DownloadCTASection />
     </>
   );
 }

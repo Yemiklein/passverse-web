@@ -1,3 +1,5 @@
+import { getAccessibleQuestionCount, getExamCoverage } from '@/lib/catalogue';
+
 export type ExamType = 'jamb' | 'waec' | 'gce' | 'neco' | 'post-utme';
 
 export interface PastQuestion {
@@ -21,8 +23,18 @@ export interface ExamMeta {
   fullName: string;
   icon: string;
   color: string;
-  totalQuestions: number;
+  totalQuestions: number | null;
+  appPracticePlanned: boolean;
   yearRange: string;
+}
+
+/** Existing website resource categories, enriched with the app catalogue’s verified coverage. */
+function appYearRange(key: ExamType): string {
+  const exam = getExamCoverage(key).mobilePractice;
+  if (exam.availability === 'planned') return 'Coming soon';
+  if (exam.yearMode === 'packs') return 'University packs';
+  const years = exam.eligibleYears;
+  return years?.length ? `${Math.min(...years)}–${Math.max(...years)}` : 'Check the app';
 }
 
 export const EXAMS: ExamMeta[] = [
@@ -32,8 +44,9 @@ export const EXAMS: ExamMeta[] = [
     fullName: 'Joint Admissions and Matriculation Board (UTME)',
     icon: '🎓',
     color: 'blue',
-    totalQuestions: 13955,
-    yearRange: '2001 – 2025',
+    totalQuestions: getAccessibleQuestionCount('jamb'),
+    appPracticePlanned: getExamCoverage('jamb').mobilePractice.availability === 'planned',
+    yearRange: appYearRange('jamb'),
   },
   {
     key: 'waec',
@@ -41,8 +54,9 @@ export const EXAMS: ExamMeta[] = [
     fullName: 'West African Examinations Council (WASSCE)',
     icon: '📜',
     color: 'teal',
-    totalQuestions: 7160,
-    yearRange: '2001 – 2025',
+    totalQuestions: getAccessibleQuestionCount('waec'),
+    appPracticePlanned: getExamCoverage('waec').mobilePractice.availability === 'planned',
+    yearRange: appYearRange('waec'),
   },
   {
     key: 'gce',
@@ -50,8 +64,9 @@ export const EXAMS: ExamMeta[] = [
     fullName: "General Certificate of Education (O'Level)",
     icon: '📋',
     color: 'amber',
-    totalQuestions: 3200,
-    yearRange: '2001 – 2025',
+    totalQuestions: getAccessibleQuestionCount('gce'),
+    appPracticePlanned: getExamCoverage('gce').mobilePractice.availability === 'planned',
+    yearRange: appYearRange('gce'),
   },
   {
     key: 'neco',
@@ -59,8 +74,9 @@ export const EXAMS: ExamMeta[] = [
     fullName: 'National Examinations Council',
     icon: '📗',
     color: 'coral',
-    totalQuestions: 2800,
-    yearRange: '2001 – 2025',
+    totalQuestions: getAccessibleQuestionCount('neco'),
+    appPracticePlanned: getExamCoverage('neco').mobilePractice.availability === 'planned',
+    yearRange: appYearRange('neco'),
   },
   {
     key: 'post-utme',
@@ -68,8 +84,9 @@ export const EXAMS: ExamMeta[] = [
     fullName: 'Post-UTME Screening Examination',
     icon: '🏫',
     color: 'purple',
-    totalQuestions: 5560,
-    yearRange: '2010 – 2025',
+    totalQuestions: getAccessibleQuestionCount('post-utme'),
+    appPracticePlanned: getExamCoverage('post-utme').mobilePractice.availability === 'planned',
+    yearRange: appYearRange('post-utme'),
   },
 ];
 

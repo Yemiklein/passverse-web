@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { ScorePredictor } from '@/components/predictor/ScorePredictor';
+import { PREDICTION_DISCLAIMER } from '@/lib/catalogue';
 
 export const metadata: Metadata = {
   title: 'JAMB Score Predictor 2026 — Predict Your UTME Score | PassVerse',
   description:
-    'Enter your practice scores and instantly predict your JAMB UTME score range. See which universities you qualify for based on your predicted score.',
+    'Enter your practice scores to explore a practice-based JAMB score estimate and compare admission cut-off marks.',
   keywords: [
     'JAMB score predictor',
     'UTME score calculator',
@@ -25,34 +26,18 @@ export const metadata: Metadata = {
 
 export default function ScorePredictorPage() {
   return (
-    <main className="min-h-screen bg-[#1a1a2e] pt-20 pb-20">
-      {/* Hero */}
-      <div className="border-b border-[#1e3a5f] bg-[#16213e]">
-        <div className="max-w-2xl mx-auto px-4 md:px-8 py-12 text-center">
-          <p className="text-5xl mb-4" aria-hidden="true">🎯</p>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
-            JAMB Score Predictor
-          </h1>
-          <p className="text-slate-300 mb-5">
-            Enter your practice scores to predict your UTME result and see which universities you qualify for.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-            {['Free', 'Instant Results', 'No Login Required'].map(badge => (
-              <span
-                key={badge}
-                className="bg-[#1a1a2e] border border-[#1e3a5f] text-slate-300 rounded-full px-3 py-1 font-medium"
-              >
-                {badge}
-              </span>
-            ))}
-          </div>
+    <div className="min-h-screen bg-[var(--color-pv-section-ice)] pt-[72px] pb-16">
+      <section className="bg-[linear-gradient(120deg,#101e52,#173ba8)] px-4 py-8 text-center text-white sm:py-12">
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-3 text-xs font-bold tracking-[.14em] uppercase text-blue-200">Free web study tool</p>
+          <h1 className="pv-route-heading mb-4">JAMB Score Predictor</h1>
+          <p className="mx-auto max-w-xl text-lg leading-relaxed text-blue-100">Enter four practice scores to estimate your JAMB total and compare general university cut-off marks.</p>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-blue-100">{PREDICTION_DISCLAIMER} This free web tool requires no login. In-app prediction is a Premium learning feature.</p>
         </div>
-      </div>
-
-      {/* Predictor */}
-      <div className="max-w-2xl mx-auto px-4 md:px-8 py-10">
+      </section>
+      <section className="mx-auto max-w-4xl px-4 py-8 sm:px-8 sm:py-12">
         <ScorePredictor />
-      </div>
-    </main>
+      </section>
+    </div>
   );
 }

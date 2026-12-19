@@ -49,7 +49,7 @@ export function DownloadButton({
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(13);
       doc.setTextColor(180, 180, 210);
-      doc.text("Nigeria's #1 Exam Prep App", PAGE_W / 2, 93, { align: 'center' });
+      doc.text("Nigerian Exam Preparation App", PAGE_W / 2, 93, { align: 'center' });
 
       doc.setDrawColor(65, 105, 225);
       doc.setLineWidth(0.6);
@@ -203,7 +203,7 @@ export function DownloadButton({
       doc.setFontSize(9);
       doc.setTextColor(80, 80, 120);
       const cta2 = doc.splitTextToSize(
-        'Download the PassVerse App for full CBT simulation, AI explanations, and 26,000+ questions.',
+        'Download the PassVerse App for full CBT simulation, built-in explanations, and offline study.',
         CONTENT_W,
       );
       doc.text(cta2, MARGIN_L, ctaY + 24);

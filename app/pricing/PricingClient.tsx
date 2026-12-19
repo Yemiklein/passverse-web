@@ -11,48 +11,44 @@ import { PRICING_FAQS as FAQS } from '@/lib/pricingFaqs';
 /* ─── Features shared across all premium plans ────── */
 const PREMIUM_FEATURES = [
   'Everything in Free',
-  'Full archive 2001–2025',
-  'Unlimited mock exams (CBT mode)',
-  'Unlimited AI explanations',
-  'AI follow-up questions (3 per answer)',
+  'Full available archive',
+  'Mock exams (CBT mode, same year rules as practice)',
+  'AI explanations of quiz questions',
   'Score prediction report',
-  '2 streak freeze tokens/month',
-  'Ranked weekly leaderboard',
-  'Priority email support',
+  'Study group creation (join free)',
+  'AI Pal: 50 messages per day',
 ];
 
 const FREE_INCLUDED = [
-  'Latest 3 years of past questions',
-  'Basic quiz mode (Practice)',
-  '5 AI explanations per day',
-  'Streak tracking',
-  'XP and badges',
-  'Works offline (cached questions)',
+  'Most recent 5 years of past questions',
+  'Practice mode with instant feedback',
+  'Built-in question explanations (free)',
+  'Streak tracking, XP and badges',
+  'Mistake Notebook (device-local)',
+  'Daily Question Goal & Study Planner',
+  'Offline practice from cached packs',
 ];
 
 const FREE_EXCLUDED = [
-  'Mock exams (timed CBT)',
-  'Full archive 2001–2025',
-  'Unlimited AI explanations',
-  'AI follow-up questions',
+  'Older available years of past questions',
+  'AI-generated explanations of quiz questions',
   'Score prediction',
-  'Streak freeze tokens',
-  'Ranked leaderboard',
+  'Create study groups (join free)',
 ];
 
 /* ─── Comparison table rows ──────────────────────── */
 const TABLE_ROWS: { feature: string; free: string; premium: string }[] = [
-  { feature: 'Past questions access', free: '3 years',   premium: 'Full 2001–2025' },
-  { feature: 'Mock exams',            free: '✗',         premium: 'Unlimited' },
-  { feature: 'AI explanations',       free: '5/day',     premium: 'Unlimited' },
-  { feature: 'AI follow-up questions',free: '✗',         premium: '✓' },
-  { feature: 'Score prediction',      free: '✗',         premium: '✓' },
-  { feature: 'Streak freeze tokens',  free: '✗',         premium: '2/month' },
-  { feature: 'Leaderboard',          free: 'View only', premium: 'Ranked' },
-  { feature: 'Offline access',        free: 'Cached only',premium: 'Full' },
-  { feature: 'Badge & XP system',    free: '✓',         premium: '✓' },
-  { feature: 'Priority support',      free: '✗',         premium: '✓' },
-  { feature: 'Price',                 free: '₦0',        premium: '' },
+  { feature: 'Past questions access', free: '5 most recent years',   premium: 'Full available archive' },
+  { feature: 'Mock exams (CBT)',        free: '✓ (year-gated)',      premium: '✓ (year-gated)' },
+  { feature: 'Built-in explanations',   free: '✓',                   premium: '✓' },
+  { feature: 'AI explanations',         free: '✗',                   premium: '✓' },
+  { feature: 'Score prediction',        free: '✗',                   premium: '✓' },
+  { feature: 'Create study groups',     free: 'Join only',           premium: 'Create & join' },
+  { feature: 'Leaderboards',            free: '✓',                   premium: '✓' },
+  { feature: 'Offline practice',        free: 'Cached packs',        premium: 'Cached packs' },
+  { feature: 'Badge & XP system',       free: '✓',                   premium: '✓' },
+  { feature: 'AI Pal', free: '5 messages/day', premium: '50 messages/day' },
+  { feature: 'Price',                   free: '₦0',                  premium: '' },
 ];
 
 /* ─── FAQ data ────────────────────────────────────── */
@@ -356,7 +352,7 @@ export function PricingClient() {
           Still not sure? Start free — no credit card needed.
         </p>
         <p className="text-sm text-[var(--color-gray-400)] mb-6">
-          Download PassVerse, practise with the latest 3 years, and upgrade whenever you&apos;re ready.
+          Download PassVerse, practise with the most recent five years, and upgrade whenever you&apos;re ready.
         </p>
         <a
           href="/download"

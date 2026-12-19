@@ -3,17 +3,16 @@ import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingDownloadCTA } from '@/components/ui/FloatingDownloadCTA';
-import WhatsAppCTA from '@/components/layout/WhatsAppCTA';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://passverse.com.ng'),
   title: {
     template: '%s | PassVerse',
-    default:  "PassVerse — Nigeria's #1 Exam Prep App",
+    default:  "PassVerse — Nigerian Exam Preparation App",
   },
   description:
-    'Practice JAMB, WAEC, NECO, GCE and Post-UTME past questions with AI explanations. ' +
-    'Free Nigerian exam prep app. 26,675 questions. Download on Android.',
+    'Practise JAMB, WAEC, GCE and Post-UTME past questions with built-in explanations. ' +
+    'Study offline, practise timed mocks and learn with AI Pal. Free to download on Android.',
   keywords: [
     'JAMB past questions',
     'WAEC past questions',
@@ -38,13 +37,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-NG">
+    <html lang="en-NG" data-scroll-behavior="smooth">
       <body>
         <Navbar />
         <main>{children}</main>
         <Footer />
         <FloatingDownloadCTA />
-        <WhatsAppCTA />
       </body>
     </html>
   );

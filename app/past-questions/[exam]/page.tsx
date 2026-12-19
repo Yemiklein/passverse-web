@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!examMeta) return { title: 'Not Found' };
 
   return {
-    title: `${examMeta.label} Past Questions (${examMeta.yearRange}) | PassVerse`,
-    description: `Practice all ${examMeta.label} past questions from ${examMeta.yearRange} with detailed answers and AI explanations. Free on PassVerse app.`,
+    title: `${examMeta.label} Past Questions & Study Resources | PassVerse`,
+    description: `Browse ${examMeta.label} study resources. ${examMeta.appPracticePlanned ? "App practice is coming soon." : "Find available question packs in PassVerse."}`,
     keywords: [`${exam} past questions`, `${examMeta.label} past questions with answers`, `${examMeta.label} past questions Nigeria`],
     alternates: {
       canonical: `https://passverse.com.ng/past-questions/${exam}`,
@@ -73,7 +73,7 @@ export default async function ExamIndexPage({ params }: Props) {
           </nav>
 
           {/* Header */}
-          <div className="mb-10">
+          <div className="pv-page-masthead mb-10">
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <span className="text-4xl" aria-hidden="true">{examMeta.icon}</span>
               {isPurple ? (
@@ -84,23 +84,22 @@ export default async function ExamIndexPage({ params }: Props) {
                 <Badge variant={badgeVariant}>{examMeta.label}</Badge>
               )}
             </div>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-[var(--color-gray-900)] mb-3">
+            <h1 className="pv-route-heading text-[var(--color-pv-stage-navy)] mb-3">
               {examMeta.label} Past Questions
             </h1>
             <p className="text-[var(--color-gray-600)] text-lg max-w-2xl">
-              Practice all {examMeta.fullName} past questions from {examMeta.yearRange} with
-              detailed answers and AI explanations on the PassVerse app.
+              Browse {examMeta.fullName} study resources. {examMeta.appPracticePlanned ? 'NECO practice in the PassVerse app is coming soon.' : 'Check the app for available question packs and explanations.'}
             </p>
           </div>
 
           {/* Exam info card */}
-          <div className="grid grid-cols-3 gap-4 mb-10 max-w-lg">
+          <div className="grid grid-cols-1 gap-3 mb-10 sm:grid-cols-3 max-w-3xl">
             {[
-              { label: 'Total Questions', value: examMeta.totalQuestions.toLocaleString() },
-              { label: 'Year Range',      value: examMeta.yearRange },
+              ...(examMeta.totalQuestions !== null ? [{ label: 'Questions', value: examMeta.totalQuestions.toLocaleString() }] : []),
+              { label: 'App coverage', value: examMeta.yearRange },
               { label: 'Subjects',        value: String(examSubjects.length) },
             ].map(({ label, value }) => (
-              <div key={label} className="rounded-xl border border-[var(--color-gray-100)] bg-[var(--color-gray-50)] p-4 text-center">
+              <div key={label} className="pv-route-surface p-4 text-center">
                 <p className="text-xl font-extrabold text-[var(--color-primary)] mb-0.5">{value}</p>
                 <p className="text-xs text-[var(--color-gray-400)]">{label}</p>
               </div>

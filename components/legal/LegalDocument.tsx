@@ -80,7 +80,7 @@ function linkify(text: string): React.ReactNode {
 
 export function LegalDocument({ title, updated, intro, sections }: LegalDocumentProps) {
   return (
-    <main className="pt-20 pb-20">
+    <div className="pt-20 pb-20">
       <div className="bg-white border-b border-[var(--color-gray-100)]">
         <div className="max-w-3xl mx-auto px-4 md:px-8 py-12">
           <h1 className="text-3xl md:text-4xl font-extrabold text-[var(--color-gray-900)] mb-2">
@@ -110,7 +110,7 @@ export function LegalDocument({ title, updated, intro, sections }: LegalDocument
           .
         </p>
       </article>
-    </main>
+    </div>
   );
 }
 

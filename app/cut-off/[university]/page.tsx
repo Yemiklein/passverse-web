@@ -105,7 +105,7 @@ export default async function UniversityDetailPage({
   const typeLabel = uni.type === 'federal' ? 'Federal University' : uni.type === 'state' ? 'State University' : 'Private University';
 
   return (
-    <main className="min-h-screen bg-[#1a1a2e] pt-20 pb-20">
+    <div className="min-h-screen bg-[#1a1a2e] pt-20 pb-20">
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-10">
 
         {/* Back link */}
@@ -248,6 +248,6 @@ export default async function UniversityDetailPage({
           </a>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

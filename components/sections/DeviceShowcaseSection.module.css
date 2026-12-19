@@ -1,0 +1,28 @@
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(28px, 4vw, 60px);
+  border-radius: clamp(24px, 3.2vw, 38px);
+  background: radial-gradient(ellipse at 22% 45%, #dce6ff 0%, transparent 55%), linear-gradient(135deg, #f4f2ff, #eef6ff 72%, #e1ebff);
+  border: 1px solid #e6e9ff;
+}
+.copy { grid-column: 2; grid-row: 1; }
+.support { margin-top: 16px; color: #475574; line-height: 1.65; }
+.devices { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(12px, 2vw, 26px); }
+.devices figure { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.dark { padding-top: 36px; }
+.phone { --device-width: min(100%, 245px); }
+.devices figcaption { margin-top: 20px; font-weight: 600; font-size: .875rem; color: #304365; }
+@media (max-width: 1023px) {
+  .showcase { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .copy, .devices { grid-column: auto; grid-row: auto; }
+  .copy { max-width: 550px; margin-inline: auto; }
+  .devices { max-width: 530px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 639px) {
+  .showcase { gap: 30px; padding: 28px 16px 24px; }
+  .dark { padding-top: 22px; }
+  .devices figcaption { margin-top: 14px; font-size: .8125rem; }
+}

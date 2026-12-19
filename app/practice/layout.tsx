@@ -5,7 +5,7 @@ export default function PracticeLayout({ children }: { children: React.ReactNode
   return (
     <>
       <Navbar />
-      <main>{children}</main>
+      <div>{children}</div>
       <Footer />
     </>
   )

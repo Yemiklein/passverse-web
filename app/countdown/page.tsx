@@ -42,18 +42,18 @@ const tips = [
   {
     icon: '📱',
     title: 'Download the App',
-    body: 'Study on the go with the PassVerse app. 26,000+ questions, AI explanations, and offline mode so you can practise even without data.',
+    body: 'Study on the go with the PassVerse app. Past questions, AI Pal, and offline mode so you can practise even without data.',
   },
 ];
 
 export default function CountdownPage() {
   return (
-    <main className="pt-24 pb-16">
+    <div className="pt-24 pb-16">
       {/* Page header */}
-      <div className="bg-[#1a1a2e] border-b border-[#1e3a5f]">
+      <div className="bg-[var(--color-pv-stage-navy)] border-b border-[#1e3a5f]">
         <div className="max-w-6xl mx-auto px-4 md:px-8 py-12 text-center">
           <p className="text-4xl mb-3" aria-hidden="true">⏰</p>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
+          <h1 className="pv-route-heading text-white mb-3">
             Nigerian Exam Countdown 2026/2027
           </h1>
           <p className="text-[#94a3b8] text-lg max-w-2xl mx-auto">
@@ -64,7 +64,7 @@ export default function CountdownPage() {
       </div>
 
       {/* Countdown widget */}
-      <div className="bg-[#1a1a2e] min-h-[360px]">
+      <div className="bg-[var(--color-pv-stage-navy)] min-h-[360px]">
         <div className="max-w-6xl mx-auto px-4 md:px-8 py-10">
           <ExamCountdown />
         </div>
@@ -83,7 +83,7 @@ export default function CountdownPage() {
           {tips.map((tip) => (
             <div
               key={tip.title}
-              className="rounded-2xl border border-[var(--color-gray-100)] bg-white p-6"
+              className="pv-route-surface p-6"
             >
               <p className="text-4xl mb-4" aria-hidden="true">{tip.icon}</p>
               <h3 className="font-bold text-[var(--color-gray-900)] mb-2 text-lg">
@@ -97,12 +97,12 @@ export default function CountdownPage() {
         </div>
 
         {/* CTA */}
-        <div className="mt-12 rounded-2xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] p-8 text-white text-center">
+        <div className="mt-12 rounded-2xl bg-[linear-gradient(120deg,#101e52,#173ba8)] p-8 text-white text-center">
           <p className="text-3xl mb-3" aria-hidden="true">🚀</p>
           <h2 className="text-2xl font-extrabold mb-2">Start Practising Now</h2>
           <p className="text-blue-100 mb-6 max-w-xl mx-auto">
             Every minute you spend practising is one less mark you leave on the table.
-            26,000+ questions with AI explanations — free to start.
+            Past questions and AI Pal — free to start.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -122,6 +122,6 @@ export default function CountdownPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

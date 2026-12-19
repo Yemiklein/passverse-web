@@ -1,7 +1,9 @@
+import { RESOURCE_CATEGORIES, NOVELS } from '@/lib/resources';
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
 import { EXAMS } from '@/lib/pastQuestions';
 import { UNIVERSITIES } from '@/data/cutoffs';
+import { FEATURE_CATALOGUE } from '@/lib/catalogue';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -74,11 +76,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
+    ...['/partners', '/resources', ...RESOURCE_CATEGORIES.map(category=>`/resources/${category.slug}`), ...NOVELS.map(novel=>`/resources/jamb-novels/${novel.year}/${novel.slug}`)].map(path=>({url:`https://passverse.com.ng${path}`,changeFrequency:'monthly' as const,priority:0.8})),
     {
       url: 'https://passverse.com.ng',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1.0,
+    },
+    {
+      url: 'https://passverse.com.ng/features',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    ...Array.from(new Set(FEATURE_CATALOGUE.flatMap((feature) => feature.href ? [feature.href.split('#')[0]] : []))).map((href) => ({
+      url: `https://passverse.com.ng${href}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
+    {
+      url: 'https://passverse.com.ng/how-it-works',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
     },
     {
       url: 'https://passverse.com.ng/practice',

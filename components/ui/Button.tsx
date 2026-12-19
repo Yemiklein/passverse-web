@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'inverse' | 'outline-inverse';
 type ButtonSize    = 'sm' | 'md' | 'lg';
 
 interface ButtonProps {
@@ -14,6 +14,7 @@ interface ButtonProps {
   className?: string;
   disabled?:  boolean;
   type?:      'button' | 'submit' | 'reset';
+  'aria-label'?: string;
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -26,12 +27,18 @@ const variantClasses: Record<ButtonVariant, string> = {
   ghost:
     'text-[var(--color-primary)] hover:bg-[var(--color-primary-light)] ' +
     'transition-all duration-150',
+  inverse:
+    'rounded-[var(--radius-product-cta)] border border-white bg-white text-[var(--color-pv-stage-navy)] ' +
+    'shadow-md hover:bg-[var(--color-pv-lavender)] focus-visible:ring-white focus-visible:ring-offset-[var(--color-pv-stage-navy)] transition-colors duration-150',
+  'outline-inverse':
+    'rounded-[var(--radius-product-cta)] border-2 border-white/80 bg-transparent text-white ' +
+    'hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-[var(--color-pv-stage-navy)] transition-colors duration-150',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm:  'px-4 py-2 text-sm',
-  md:  'px-6 py-3 text-base',
-  lg:  'px-8 py-4 text-lg',
+  sm:  'px-4 py-2 text-sm min-h-10',
+  md:  'px-6 py-3 text-base min-h-11',
+  lg:  'px-7 py-3.5 text-base min-h-12',
 };
 
 const baseClasses =
@@ -48,12 +55,13 @@ export function Button({
   className,
   disabled,
   type = 'button',
+  'aria-label': ariaLabel,
 }: ButtonProps) {
   const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} aria-label={ariaLabel}>
         {children}
       </Link>
     );
@@ -65,6 +73,7 @@ export function Button({
       onClick={onClick}
       disabled={disabled}
       className={classes}
+      aria-label={ariaLabel}
     >
       {children}
     </button>

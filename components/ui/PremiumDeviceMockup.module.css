@@ -1,0 +1,61 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  max-width: 100%;
+}
+
+.large { width: var(--device-width, 340px); }
+.compact { width: var(--device-width, 240px); }
+
+.device {
+  position: relative;
+  aspect-ratio: 795 / 1630;
+  /* A weak perspective keeps the display legible while revealing the side rail. */
+  transform: perspective(1100px);
+  filter: drop-shadow(12px 20px 20px rgb(2 9 47 / 35%));
+}
+
+.angled {
+  transform: perspective(1100px) rotateY(-17deg) rotateZ(0.5deg);
+}
+
+.housing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.screen {
+  /* Aperture coordinates measured on the 795 × 1630 rectified frame. */
+  position: absolute;
+  top: 2.7%;
+  left: 4.4%;
+  width: 86.92%;
+  height: 94.23%;
+  overflow: hidden;
+  border-radius: 10.5% / 4.72%;
+  background: #07090e;
+}
+
+.screenshot {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.scrollable {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #7898f2 #07090e;
+}
+
+.scrollable:focus-visible {
+  outline: 3px solid #7aa5ff;
+  outline-offset: -3px;
+}
+
+.scrollable .screenshot {
+  height: auto;
+  object-fit: initial;
+}

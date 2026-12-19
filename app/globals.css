@@ -4,29 +4,50 @@
 
 /* ============================================================
    PASSVERSE BRAND DESIGN TOKENS — Tailwind v4 @theme
+   Phase 1A (Premium Website Redesign, Dec 2026):
+   Deep indigo / royal-blue foundation. Existing token names
+   (--color-primary, --color-teal, ...) are retained so every
+   existing route keeps working; their values now follow the
+   approved Phase 1A palette.
    ============================================================ */
 @theme {
   /* Fonts */
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Primary — Royal Blue */
-  --color-primary:        #4169E1;
-  --color-primary-light:  #EEF2FF;
-  --color-primary-dark:   #1E3A8A;
-  --color-primary-hover:  #3457C8;
+  /* Phase 1A premium palette */
+  --color-pv-deep:       #0B1644; /* deep indigo — hero / header base */
+  --color-pv-royal:      #142B80; /* deep royal blue */
+  --color-pv-primary:    #3157D5; /* primary royal blue */
+  --color-pv-electric:   #4775FF; /* electric blue — accents on dark */
+  --color-pv-lavender:   #EDF2FF; /* soft lavender — light surfaces */
+  --color-pv-ink:        #101828; /* dark text */
+  --color-pv-on-dark-muted: #B9C6F2; /* muted text on deep surfaces (AA on #0B1644) */
 
-  /* Teal */
+  /* Signature product staging and high-contrast accents. */
+  --color-pv-stage-navy: #07143F;
+  --color-pv-stage-royal: #173BA8;
+  --color-pv-stage-electric: #245BFF;
+  --color-pv-ice-highlight: #A6EEFF;
+  --radius-product-cta: 12px;
+  --radius-pv-feature: 28px;
+  --color-pv-section-ice: #F3F6FF;
+
+  /* Primary — Royal Blue (Phase 1A values) */
+  --color-primary:        #3157D5;
+  --color-primary-light:  #EDF2FF;
+  --color-primary-dark:   #0B1644;
+  --color-primary-hover:  #142B80;
+
+  /* Functional colours — retained where appropriate */
   --color-teal:           #1D9E75;
   --color-teal-light:     #E1F5EE;
   --color-teal-dark:      #0F6E56;
 
-  /* Amber */
   --color-amber:          #EF9F27;
   --color-amber-light:    #FAEEDA;
   --color-amber-dark:     #BA7517;
 
-  /* Coral */
   --color-coral:          #D85A30;
   --color-coral-light:    #FAECE7;
   --color-coral-dark:     #993C1D;
@@ -37,23 +58,59 @@
   --color-gray-400:       #94A3B8;
   --color-gray-600:       #475569;
   --color-gray-800:       #1E293B;
-  --color-gray-900:       #0F172A;
+  --color-gray-900:       #101828;
+
+  /* Surfaces & borders */
+  --color-surface:        #FFFFFF;
+  --color-surface-muted:  #EDF2FF;
+  --color-border:         #E2E8F0;
+  --color-border-on-dark: rgba(255, 255, 255, 0.14);
+
+  /* Fluid typography scale (Phase 1A) */
+  --text-display: clamp(2.625rem, 6vw + 0.5rem, 4.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --text-headline: clamp(1.875rem, 3.5vw + 0.5rem, 3rem);
+  --text-headline--line-height: 1.12;
+  --text-headline--letter-spacing: -0.02em;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.35;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.7;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* Semantic spacing */
+  --space-section: clamp(4rem, 9vw, 7.5rem);
+  --space-header: 72px;
+  --container-max: 80rem;
 
   /* Border radius */
   --radius-sm:   6px;
   --radius-md:   10px;
   --radius-lg:   14px;
   --radius-xl:   20px;
+  --radius-2xl:  28px;
   --radius-full: 9999px;
 
-  /* Shadows */
+  /* Shadows — elevation system */
   --shadow-sm:   0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
   --shadow-md:   0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
   --shadow-lg:   0 10px 25px rgba(0,0,0,0.1), 0 4px 10px rgba(0,0,0,0.05);
-  --shadow-glow: 0 0 30px rgba(65,105,225,0.3);
+  --shadow-glow: 0 0 30px rgba(49, 87, 213, 0.35);
+  --shadow-elevated-1: 0 1px 2px rgba(11,22,68,0.06), 0 4px 16px rgba(11,22,68,0.08);
+  --shadow-elevated-2: 0 2px 4px rgba(11,22,68,0.08), 0 12px 32px rgba(11,22,68,0.12);
+  --shadow-elevated-3: 0 8px 16px rgba(11,22,68,0.10), 0 24px 56px rgba(11,22,68,0.18);
+  --shadow-phone: 0 32px 80px -16px rgba(4, 10, 42, 0.65), 0 12px 32px rgba(49,87,213,0.28), 0 0 0 1px rgba(255,255,255,0.10);
+  --shadow-on-dark: 0 12px 40px rgba(4, 10, 42, 0.45);
+
+  /* Glass (used sparingly, on dark surfaces only) */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.16);
 
   /* Animations */
   --animate-float:    float 3s ease-in-out infinite;
+  --animate-float-slow: floatSlow 6s ease-in-out infinite;
   --animate-gradient: gradient 8s ease infinite;
   --animate-fadeUp:   fadeUp 0.6s ease-out forwards;
   --animate-countUp:  countUp 1.5s ease-out forwards;
@@ -62,6 +119,11 @@
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50%       { transform: translateY(-12px); }
+  }
+
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-8px); }
   }
 
   @keyframes gradient {
@@ -85,14 +147,16 @@
    ============================================================ */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--color-gray-900);
+  color: var(--color-pv-ink);
   background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 /* Custom scrollbar */
@@ -113,6 +177,145 @@ body {
 
 /* Selection highlight */
 ::selection {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  background-color: var(--color-pv-lavender);
+  color: var(--color-pv-deep);
+}
+
+/* ============================================================
+   REDUCED MOTION — honour prefers-reduced-motion globally.
+   Framer Motion entrance/float effects check useReducedMotion
+   in components; CSS animations are stopped here.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   FEATURE PRESENTATION TYPOGRAPHY (M2.1 correction)
+   Explicit responsive heading scale for components/features/*.
+   The shared --text-headline token clamps H1 and H2 to the same
+   size, so feature headings use these classes instead:
+   H1 32–38px mobile → 48–56px desktop · H2 26–30px → 32–40px
+   H3 20–22px → 22–26px · card titles 18–20px · body 15–18px
+   ============================================================ */
+@layer components {
+  .pv-home-section {
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+  .pv-home-container {
+    width: min(100%, 1280px);
+    margin-inline: auto;
+  }
+  .pv-home-heading {
+    font-size: clamp(2rem, 4.25vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.043em;
+    font-weight: 800;
+    color: var(--color-pv-stage-navy);
+  }
+  .pv-home-intro {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 1.45vw, 1.25rem);
+    line-height: 1.55;
+    color: #475574;
+  }
+  .pv-h1 {
+    font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .pv-h2 {
+    font-size: clamp(1.625rem, 2vw + 1rem, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .pv-h3 {
+    font-size: clamp(1.25rem, 0.8vw + 1rem, 1.625rem);
+    line-height: 1.3;
+  }
+  .pv-card-title {
+    font-size: clamp(1.125rem, 0.4vw + 1rem, 1.25rem);
+    line-height: 1.35;
+    font-weight: 700;
+  }
+}
+
+/* Shared feature palettes. The homepage card colours and route-specific
+   surfaces use the same values; dark stages add a deeper matching hue. */
+:root,
+[data-pv-palette="blue"] {
+  --card-tint: #f0f5ff; --card-rich: #dce9ff; --card-ink: #1b45a0;
+  --pv-feature-deep: #142b80; --pv-feature-glow: #3378ff;
+}
+[data-pv-palette="violet"] {
+  --card-tint: #f1edff; --card-rich: #ded4fb; --card-ink: #4c27ba;
+  --pv-feature-deep: #302071; --pv-feature-glow: #7b65ed;
+}
+[data-pv-palette="amber"] {
+  --card-tint: #fff8e9; --card-rich: #ffe5b7; --card-ink: #81500e;
+  --pv-feature-deep: #583b28; --pv-feature-glow: #d99a28;
+}
+[data-pv-palette="electric"] {
+  --card-tint: #255bff; --card-rich: #1036c5; --card-ink: #fff;
+  --pv-feature-deep: #173ba8; --pv-feature-glow: #267cff;
+  --pv-feature-soft: #edf3ff; --pv-feature-ink: #173ba8;
+}
+[data-pv-palette="mint"] {
+  --card-tint: #e0faf1; --card-rich: #bdf1e2; --card-ink: #12634f;
+  --pv-feature-deep: #0d4c46; --pv-feature-glow: #159b70;
+}
+[data-pv-palette="cyan"] {
+  --card-tint: #e5f8ff; --card-rich: #c4ebfc; --card-ink: #145b80;
+  --pv-feature-deep: #18476b; --pv-feature-glow: #0899b5;
+}
+[data-pv-palette="peach"] {
+  --card-tint: #fff1e9; --card-rich: #ffd7c4; --card-ink: #93431e;
+  --pv-feature-deep: #663b42; --pv-feature-glow: #ea8651;
+}
+[data-pv-palette="teal"] {
+  --card-tint: #e8faf7; --card-rich: #caeee8; --card-ink: #166c65;
+  --pv-feature-deep: #114d57; --pv-feature-glow: #119b8e;
+}
+
+@layer components {
+  .pv-route-section {
+    padding: clamp(2.75rem, 5vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+  }
+  .pv-route-container { width: min(100%, 1200px); margin-inline: auto; }
+  .pv-route-heading {
+    font-size: clamp(1.875rem, 3.6vw, 3.15rem);
+    line-height: 1.1;
+    letter-spacing: -.035em;
+    font-weight: 800;
+  }
+  .pv-route-surface {
+    border: 1px solid #dfe7f8;
+    border-radius: var(--radius-pv-feature);
+    background: white;
+    box-shadow: var(--shadow-elevated-1);
+  }
+  .pv-page-masthead {
+    border-radius: var(--radius-pv-feature);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: linear-gradient(120deg, #f5f8ff, #e6edff);
+    border: 1px solid #dce6ff;
+  }
+  .pv-editorial {
+    max-width: 48rem;
+    margin-inline: auto;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: #344263;
+  }
+  .pv-editorial h2, .pv-editorial h3 { color: var(--color-pv-stage-navy); letter-spacing: -.02em; }
 }

@@ -1,3 +1,5 @@
+import { getLegacyUnverifiedTotal } from "@/lib/catalogue";
+
 export const APK_DOWNLOAD_URL = "/apk/PassVerse.apk";
 export const DOWNLOAD_PAGE_URL = "/download";
 
@@ -21,10 +23,17 @@ export const SUPPORT_WHATSAPP_URL = WHATSAPP_GROUP_URL;
  * Single source of truth. Every page should read these instead of hardcoding,
  * so numbers can never drift out of sync again.
  */
-export const QUESTION_COUNT = 26675;
-export const QUESTION_COUNT_DISPLAY = "26,675";
-// NOTE: aligned to the hero's headline figure. Confirm your real active-user
-// number and change it here once — it flows everywhere from this constant.
-export const STUDENT_COUNT_DISPLAY = "10,000+";
+/**
+ * @deprecated M2.1: derives from the centralized catalogue's legacy bridge
+ * (lib/catalogue.ts) so values stay identical until the M2.13 accuracy
+ * sweep swaps them for verified counts. New code must use catalogue
+ * verified-count helpers, which render nothing while counts are unverified.
+ */
+export const QUESTION_COUNT = getLegacyUnverifiedTotal();
+export const QUESTION_COUNT_DISPLAY = QUESTION_COUNT.toLocaleString("en-NG");
+// NOTE (Phase 1A marketing-integrity correction, Dec 2026): there is no
+// verified active-student count in the repository, so no student count is
+// published anywhere on the site. Do not reintroduce a figure here until it
+// is verified against product analytics.
 export const ARCHIVE_RANGE = "2001–2025";
 export const EXAM_LIST = "JAMB, WAEC, NECO, GCE and Post-UTME";

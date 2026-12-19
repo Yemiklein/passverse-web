@@ -28,7 +28,7 @@ export default function Image() {
           JAMB, WAEC, GCE, NECO &amp; Post-UTME with answers
         </div>
         <div style={{ fontSize: 20, color: '#93C5FD', textAlign: 'center' }}>
-          26,000+ questions · 2001 – 2025 · Free on PassVerse
+          Practice resources · Free to start
         </div>
       </div>
     ),

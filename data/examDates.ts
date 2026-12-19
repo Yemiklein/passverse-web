@@ -10,6 +10,8 @@ export interface ExamDate {
   status: 'upcoming' | 'ongoing' | 'completed';
   registrationDeadline?: string;
   practiceUrl: string;
+  /** Verified against official sources; unverified exams show neutral status without countdown */
+  verified?: boolean;
 }
 
 export const EXAM_DATES: ExamDate[] = [
@@ -22,7 +24,7 @@ export const EXAM_DATES: ExamDate[] = [
     description: 'West African Senior School Certificate Examination',
     color: '#1D9E75',
     icon: '📝',
-    status: 'ongoing',
+    status: 'completed',
     practiceUrl: '/practice',
   },
   {
@@ -33,7 +35,7 @@ export const EXAM_DATES: ExamDate[] = [
     description: 'WAEC Mathematics Paper (Essay & Objective)',
     color: '#1D9E75',
     icon: '🔢',
-    status: 'upcoming',
+    status: 'completed',
     practiceUrl: '/practice',
   },
   {
@@ -44,7 +46,7 @@ export const EXAM_DATES: ExamDate[] = [
     description: 'WAEC English Language Paper',
     color: '#1D9E75',
     icon: '📖',
-    status: 'upcoming',
+    status: 'completed',
     practiceUrl: '/practice',
   },
   {
@@ -55,20 +57,22 @@ export const EXAM_DATES: ExamDate[] = [
     description: 'National Examinations Council SSCE',
     color: '#7C3AED',
     icon: '🎓',
-    status: 'upcoming',
+    status: 'completed',
     practiceUrl: '/practice',
   },
   {
     id: 'jamb-2027',
     name: 'JAMB UTME 2027',
     shortName: 'JAMB',
-    date: '2027-04-16',
+    date: '2027-03-15',
+    endDate: '2027-03-25',
     description: 'Unified Tertiary Matriculation Examination',
     color: '#4169E1',
     icon: '🏆',
     status: 'upcoming',
-    registrationDeadline: '2027-02-28',
+    registrationDeadline: '2027-01-17',
     practiceUrl: '/practice',
+    verified: true, // JAMB official 2027 activity schedule
   },
 ];
 

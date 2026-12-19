@@ -1,13 +1,16 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
+import { PremiumDeviceMockup } from '@/components/ui/PremiumDeviceMockup';
+import { MARKETING_SCREENSHOTS } from '@/lib/marketingScreenshots';
+import { MARKETING_ILLUSTRATIONS, type MarketingIllustration } from '@/lib/marketingIllustrations';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChevronDown, Download } from 'lucide-react';
 import { APK_DOWNLOAD_URL } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { BillingToggle } from '@/components/pricing/BillingToggle';
-import { PRICING_PLANS, type BillingPeriod } from '@/lib/pricing';
+import { COMPLIMENTARY_CAMPAIGN } from '@/lib/catalogue';
 
 const INSTALL_STEPS = [
   { title: 'Tap Download', desc: 'Click the button above to start the download.' },
@@ -21,13 +24,13 @@ const INSTALL_STEPS = [
   { title: 'Launch', desc: 'Tap Open when installation completes ✅' },
 ];
 
-const FEATURES = [
-  { icon: '📚', title: '26,675 Questions', desc: 'JAMB & WAEC 2001–2025' },
-  { icon: '🤖', title: 'AI Explanations', desc: 'Claude AI explains every answer' },
-  { icon: '⏱️', title: 'Mock Exams', desc: '40 questions × 60 min, real conditions' },
-  { icon: '🔥', title: 'Daily Streaks', desc: 'Build your study consistency' },
-  { icon: '🏆', title: 'Leaderboards', desc: 'Compete with students nationwide' },
-  { icon: '📊', title: 'Progress Tracking', desc: 'See which topics need work' },
+const FEATURES: { illustration: MarketingIllustration; title: string; desc: string }[] = [
+  { illustration: 'books', title: 'Past-question Practice', desc: 'JAMB, WAEC, GCE & Post-UTME' },
+  { illustration: 'aiPal', title: 'AI Explanations', desc: 'Built-in explanations free; AI explanations on paid Premium' },
+  { illustration: 'clipboard', title: 'Mock Exams', desc: 'Timed CBT rehearsal, real conditions' },
+  { illustration: 'streak', title: 'Daily Streaks', desc: 'Build your study consistency' },
+  { illustration: 'booksShield', title: 'Leaderboards', desc: 'Compare your progress' },
+  { illustration: 'progress', title: 'Progress Tracking', desc: 'See which topics need work' },
 ];
 
 const FAQS = [
@@ -49,14 +52,14 @@ const FAQS = [
   },
 ];
 
-function DownloadButton({ size = 'md' }: { size?: 'md' | 'lg' }) {
+function DownloadButton({ size = 'md', inverse = false }: { size?: 'md' | 'lg'; inverse?: boolean }) {
   return (
     <a
       href={APK_DOWNLOAD_URL}
       aria-label="Download PassVerse APK for Android"
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-bold text-white',
-        'bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] active:scale-95',
+        'inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-product-cta)] font-bold focus-visible:outline-3 focus-visible:outline-offset-4',
+        inverse ? 'bg-white text-[var(--color-pv-stage-navy)] hover:bg-[#edf3ff] focus-visible:outline-white' : 'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]',
         'shadow-[var(--shadow-glow)] transition-all duration-150',
         size === 'lg' ? 'px-8 py-4 text-lg' : 'px-6 py-3.5 text-base',
       )}
@@ -69,47 +72,34 @@ function DownloadButton({ size = 'md' }: { size?: 'md' | 'lg' }) {
 
 export function DownloadClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [billing, setBilling] = useState<BillingPeriod>('monthly');
-  const premiumPlan = PRICING_PLANS[billing];
 
   return (
-    <div className="max-w-3xl mx-auto px-6">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-gray-600)] hover:text-[var(--color-primary)] transition-colors mb-8"
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        Back to Home
-      </Link>
-
-      {/* Hero */}
-      <div className="text-center mb-10">
-        <p className="text-6xl mb-4" aria-hidden="true">📱</p>
-        <h1 className="text-3xl md:text-5xl font-extrabold text-[var(--color-gray-900)] mb-3">
-          PassVerse App
-        </h1>
-        <p className="text-lg text-[var(--color-gray-600)] max-w-xl mx-auto">
-          Master JAMB, WAEC & NECO with AI-powered learning
-        </p>
-      </div>
-
-      {/* Download card */}
-      <div className="bg-white rounded-2xl shadow-lg p-8 text-center mb-8">
-        <DownloadButton size="lg" />
-        <p className="text-sm text-[var(--color-gray-400)] mt-4">
-          ~78 MB &bull; Free
-        </p>
-      </div>
-
+    <>
+      <section className="overflow-hidden bg-[radial-gradient(ellipse_at_80%_45%,#2777ff,transparent_65%),linear-gradient(110deg,#07143f,#101e52_52%,#173ba8)] px-4 pt-[calc(var(--space-header)+2.5rem)] pb-12 text-white md:px-8 md:pb-16">
+        <div className="pv-route-container grid items-center gap-9 lg:grid-cols-[1.1fr_.9fr] lg:gap-14">
+          <div>
+            <Link href="/" className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-[#d7e5ff] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"><ArrowLeft size={16} aria-hidden="true" />Back to Home</Link>
+            <p className="mb-4 text-sm font-bold uppercase tracking-[.14em] text-[#c5d9ff]">Direct Android download</p>
+            <h1 className="text-[clamp(2.5rem,5.7vw,5rem)] font-extrabold leading-[1.04] tracking-[-.048em]">PassVerse App</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#e0eaff] md:text-xl">Prepare for JAMB, WAEC, GCE &amp; Post-UTME</p>
+            <div className="mt-7 flex flex-wrap items-center gap-4"><DownloadButton size="lg" inverse /><Link href="#install" className="inline-flex min-h-12 items-center rounded-[var(--radius-product-cta)] border border-white/80 px-5 font-semibold text-white hover:bg-white/10">Installation guide</Link></div>
+            <p className="mt-4 text-sm text-[#d3e0ff]">~78 MB · Free</p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#d3e0ff]">{COMPLIMENTARY_CAMPAIGN.note}</p>
+          </div>
+          <PremiumDeviceMockup screenshot={MARKETING_SCREENSHOTS['home-dashboard-light']} alt="PassVerse app light dashboard showing practice and exam shortcuts" eager size="compact" angle="three-quarter" className="mx-auto [--device-width:min(100%,280px,calc(100vw_-_100px))] lg:[--device-width:300px]" />
+        </div>
+      </section>
+      <div className="pv-route-section"><div className="pv-route-container">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_.85fr]">
       {/* Installation steps */}
-      <div className="bg-[var(--color-teal-light)] border-2 border-[var(--color-teal)]/20 rounded-2xl p-6 md:p-8 mb-8">
+      <div id="install" className="pv-route-surface p-6 md:p-8">
         <h2 className="text-xl font-bold text-[var(--color-gray-900)] mb-6">
-          📋 Installation Steps (5 Minutes)
+          Installation Steps (5 Minutes)
         </h2>
         <ol className="space-y-5">
           {INSTALL_STEPS.map((step, i) => (
             <li key={step.title} className="flex gap-4">
-              <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--color-teal)] text-white font-bold flex items-center justify-center text-sm">
+              <span className="flex-shrink-0 w-8 h-8 rounded-full bg-[#e0faf1] text-[#12634f] font-bold flex items-center justify-center text-sm">
                 {i + 1}
               </span>
               <div>
@@ -122,14 +112,14 @@ export function DownloadClient() {
       </div>
 
       {/* Features */}
-      <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8">
+      <div className="pv-route-surface p-6 md:p-8">
         <h2 className="text-xl font-bold text-[var(--color-gray-900)] mb-6">
-          ✨ What&apos;s Inside PassVerse
+          What&apos;s Inside PassVerse
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {FEATURES.map((f) => (
-            <div key={f.title} className="flex gap-3 p-4 rounded-xl bg-[var(--color-gray-50)]">
-              <span className="text-2xl flex-shrink-0" aria-hidden="true">{f.icon}</span>
+            <div key={f.title} className="flex items-center gap-3 p-3 rounded-2xl bg-[var(--color-pv-section-ice)]">
+              <Image {...MARKETING_ILLUSTRATIONS[f.illustration]} alt="" sizes="64px" className="h-auto w-16 shrink-0" />
               <div>
                 <p className="font-semibold text-sm text-[var(--color-gray-900)]">{f.title}</p>
                 <p className="text-xs text-[var(--color-gray-600)]">{f.desc}</p>
@@ -139,10 +129,12 @@ export function DownloadClient() {
         </div>
       </div>
 
+      </div>
+
       {/* Troubleshooting */}
-      <div className="bg-[var(--color-amber-light)] border-2 border-[var(--color-amber)]/30 rounded-2xl p-6 md:p-8 mb-8">
+      <div className="mt-8 rounded-[var(--radius-pv-feature)] border border-[#ffe1ad] bg-[#fff8e9] p-6 md:p-8 mb-8">
         <h2 className="text-xl font-bold text-[var(--color-gray-900)] mb-6">
-          ❓ Having Issues?
+          Having issues?
         </h2>
         <div className="space-y-3">
           {FAQS.map((faq, i) => {
@@ -193,25 +185,27 @@ export function DownloadClient() {
 
       {/* Pricing */}
       <div
-        className="rounded-2xl p-6 md:p-8 mb-8 text-white"
-        style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))' }}
+        className="rounded-[var(--radius-pv-feature)] p-6 md:p-8 mb-8 text-white"
+        style={{ background: 'linear-gradient(135deg, #173ba8, #101e52)' }}
       >
-        <h2 className="text-xl font-bold mb-6">💡 Free vs Premium</h2>
+        <h2 className="text-xl font-bold mb-6">Free vs Premium</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
           <div>
-            <p className="font-semibold mb-1">📱 Free Forever</p>
-            <p className="text-sm text-white/80">3 years of past questions &bull; 5 AI explanations/day</p>
+            <p className="font-semibold mb-1">Free Forever</p>
+            <p className="text-sm text-white/80">5 years of past questions · built-in explanations free</p>
           </div>
           <div>
             <p className="font-semibold mb-1">
-              🎯 Premium &mdash; {premiumPlan.displayPrice}{premiumPlan.period}
+              Premium learning
             </p>
-            <p className="text-sm text-white/80">Full archive &bull; Unlimited AI explanations</p>
+            <p className="text-sm text-white/80">Full available archive · group creation · learning insights</p>
           </div>
         </div>
-        <BillingToggle value={billing} onChange={setBilling} size="sm" />
+        <p className="mb-4 text-sm text-white/90">{COMPLIMENTARY_CAMPAIGN.note}</p>
+        <Link href="/pricing" className="inline-flex min-h-11 items-center rounded-[var(--radius-product-cta)] bg-white px-5 font-semibold text-blue-800">Compare Free and Premium</Link>
       </div>
 
+      <div className="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-6"><h2 className="pv-card-title font-bold text-blue-900">Start preparing while you get set up</h2><p className="mt-2 text-sm text-slate-700">Explore free preparation resources and the official 2027 JAMB reading text information.</p><Link href="/resources" className="mt-3 inline-flex min-h-11 items-center font-semibold text-blue-700 underline">Browse free resources</Link></div>
       {/* Footer CTA */}
       <div className="text-center py-8">
         <h2 className="text-2xl font-bold text-[var(--color-gray-900)] mb-6">
@@ -222,6 +216,7 @@ export function DownloadClient() {
           PassVerse &copy; 2026. Made for Nigerian students.
         </p>
       </div>
-    </div>
+    </div></div>
+    </>
   );
 }

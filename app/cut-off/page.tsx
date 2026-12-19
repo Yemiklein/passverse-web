@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 
 export default function CutOffIndexPage() {
   return (
-    <main className="min-h-screen bg-[#1a1a2e] pt-20 pb-20">
+    <div className="min-h-screen bg-[var(--color-pv-stage-navy)] pt-20 pb-20">
       {/* Hero */}
       <div className="border-b border-[#1e3a5f] bg-[#16213e]">
         <div className="max-w-6xl mx-auto px-4 md:px-8 py-14 text-center">
           <p className="text-4xl mb-4" aria-hidden="true">🎓</p>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
+          <h1 className="pv-route-heading text-white mb-4">
             JAMB Cut-Off Marks 2025/2026
           </h1>
           <p className="text-lg text-slate-300 max-w-2xl mx-auto">
@@ -62,13 +62,13 @@ export default function CutOffIndexPage() {
 
       {/* Bottom CTA */}
       <div className="max-w-6xl mx-auto px-4 md:px-8">
-        <div className="rounded-2xl bg-gradient-to-r from-[#4169E1] to-[#1E3A8A] p-8 text-white text-center">
+        <div className="rounded-2xl bg-[linear-gradient(120deg,#173ba8,#101e52)] p-8 text-white text-center">
           <p className="text-3xl mb-3" aria-hidden="true">📚</p>
           <h2 className="text-2xl font-extrabold mb-2">
             Practice JAMB Questions on PassVerse
           </h2>
           <p className="text-blue-100 mb-6 max-w-xl mx-auto">
-            26,675 JAMB past questions with AI explanations. Boost your score before the exam.
+            Practise JAMB past questions and review explanations before your exam.
           </p>
           <a
             href="/practice"
@@ -78,6 +78,6 @@ export default function CutOffIndexPage() {
           </a>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

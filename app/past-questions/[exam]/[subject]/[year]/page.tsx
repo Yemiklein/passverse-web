@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!examMeta || !subjectMeta) return { title: 'Not Found' };
 
   const title = `${examMeta.label} ${subjectMeta.label} Past Questions ${year} (With Answers) | PassVerse`;
-  const description = `Practice ${examMeta.label} ${subjectMeta.label} ${year} past questions with detailed answers and AI explanations. Free on PassVerse app.`;
+  const description = `Explore ${examMeta.label} ${subjectMeta.label} study guidance and available practice samples. ${examMeta.appPracticePlanned ? "NECO app practice is coming soon." : "Find question packs in PassVerse."}`;
 
   return {
     title,
@@ -126,7 +126,7 @@ export default async function YearPage({ params }: Props) {
   const faqs = [
     {
       question: `Are these real ${examMeta.label} past questions?`,
-      answer: `Yes — these are authentic past questions from previous ${examMeta.label} examinations, sourced and verified for accuracy.`,
+      answer: `The website offers sample questions and study guidance for ${examMeta.label}. Check the app for available year-specific question packs.`,
     },
     {
       question: `How many questions are in ${examMeta.label} ${subjectMeta.label}?`,
@@ -143,12 +143,12 @@ export default async function YearPage({ params }: Props) {
     {
       question: 'Is PassVerse free?',
       answer:
-        'PassVerse is free with access to the 3 most recent years for every subject. Premium (₦2,000/month) unlocks the full archive from 2001 to 2025 with no restrictions.',
+        'Free accounts cover the most recent five available years of eligible question packs. Premium covers the full available archive. University packs have separate access rules.',
     },
     {
       question: 'How is PassVerse different from other exam prep apps?',
       answer:
-        'PassVerse uses AI to explain every answer in plain language, predicts your likely exam score based on performance, and gamifies studying with daily streaks and achievement badges to keep you consistent.',
+        'PassVerse includes built-in explanations, AI Pal, timed mocks, mistake reviews and progress tracking.',
     },
   ];
 
@@ -205,7 +205,7 @@ export default async function YearPage({ params }: Props) {
             {/* ── LEFT COLUMN ── */}
             <div>
               {/* Header */}
-              <div className="mb-8">
+              <div className="pv-page-masthead mb-8">
                 <div className="flex flex-wrap items-center gap-2 mb-3">
                   {isPurple ? (
                     <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide bg-purple-100 text-purple-800"
@@ -218,15 +218,15 @@ export default async function YearPage({ params }: Props) {
                     </Badge>
                   )}
                   <Badge variant="primary" aria-label={`Year: ${year}`}>{year}</Badge>
-                  <Badge variant="primary" aria-label="40 Questions">40 Questions</Badge>
+                  {pdfQuestions.length > 0 && <Badge variant="primary">{pdfQuestions.length} website questions</Badge>}
                   <span className="text-2xl" aria-hidden="true">{subjectMeta.icon}</span>
                 </div>
 
-                <h1 className="text-3xl md:text-4xl font-extrabold text-[var(--color-gray-900)] mb-3">
+                <h1 className="pv-route-heading text-[var(--color-pv-stage-navy)] mb-3">
                   {examMeta.label} {subjectMeta.label} Past Questions {year}
                 </h1>
                 <p className="text-[var(--color-gray-600)] text-lg">
-                  Practice {examMeta.label} {year} {subjectMeta.label} questions with detailed answers and explanations.
+                  Explore {examMeta.label} {subjectMeta.label} study guidance and available sample questions. {examMeta.appPracticePlanned ? 'NECO app practice is coming soon.' : 'Check the app for year-specific packs.'}
                 </p>
 
                 {/* Action buttons */}
@@ -266,22 +266,22 @@ export default async function YearPage({ params }: Props) {
                       Practice these questions on the PassVerse app
                     </p>
                     <p className="text-sm text-[var(--color-gray-400)]">
-                      Download free to access all {examMeta.label} {subjectMeta.label} questions with AI explanations.
+                      Check the app for available question packs and built-in explanations.
                     </p>
                   </div>
                 )}
               </div>
 
               {/* Mid-page CTA */}
-              <div className="rounded-2xl bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-primary-dark)] p-6 text-white mb-10">
+              <div className="rounded-2xl bg-[linear-gradient(120deg,#101e52,#173ba8)] p-6 text-white mb-10">
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-3xl flex-shrink-0" aria-hidden="true">📱</span>
                   <div>
                     <p className="font-extrabold text-lg">
-                      Practice all 40 {examMeta.label} {subjectMeta.label} {year} questions on PassVerse
+                      Continue preparing with PassVerse
                     </p>
                     <p className="text-blue-100 text-sm mt-1">
-                      Get detailed AI explanations for every answer. Free download.
+                      Practise available questions and review built-in explanations. Free download.
                     </p>
                   </div>
                 </div>
@@ -356,11 +356,11 @@ export default async function YearPage({ params }: Props) {
               <div className="sticky top-24 space-y-6">
 
                 {/* Download CTA */}
-                <div className="rounded-xl bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary-dark)] p-6 text-white">
+                <div className="rounded-xl bg-[linear-gradient(120deg,#101e52,#173ba8)] p-6 text-white">
                   <p className="text-4xl mb-3" aria-hidden="true">📱</p>
                   <h3 className="font-bold text-lg mb-2">Download PassVerse</h3>
                   <p className="text-sm text-blue-100 mb-4">
-                    Practice past questions on your phone. 26,000+ questions, free to download.
+                    Practise past questions on your phone. Free to download.
                   </p>
                   <a
                     href="/download"
@@ -373,7 +373,7 @@ export default async function YearPage({ params }: Props) {
                 </div>
 
                 {/* Other years */}
-                <div className="rounded-xl border border-[var(--color-gray-100)] bg-white p-5">
+                <div className="pv-route-surface p-5">
                   <h3 className="font-bold text-[var(--color-gray-900)] mb-4 text-sm uppercase tracking-wide">
                     Other Years
                   </h3>
@@ -402,7 +402,7 @@ export default async function YearPage({ params }: Props) {
 
                 {/* Related subjects */}
                 {relatedSubjects.length > 0 && (
-                  <div className="rounded-xl border border-[var(--color-gray-100)] bg-white p-5">
+                  <div className="pv-route-surface p-5">
                     <h3 className="font-bold text-[var(--color-gray-900)] mb-4 text-sm uppercase tracking-wide">
                       Related Subjects
                     </h3>
@@ -423,7 +423,7 @@ export default async function YearPage({ params }: Props) {
                 )}
 
                 {/* Study resources */}
-                <div className="rounded-xl border border-[var(--color-gray-100)] bg-white p-5">
+                <div className="pv-route-surface p-5">
                   <h3 className="font-bold text-[var(--color-gray-900)] mb-4 text-sm uppercase tracking-wide">
                     Study Resources
                   </h3>
