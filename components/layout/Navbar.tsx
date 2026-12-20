@@ -8,7 +8,6 @@ import { Menu, X, ChevronDown, Smartphone, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { DOWNLOAD_PAGE_URL } from '@/lib/constants';
 import { getFeatureEntry } from '@/lib/catalogue';
-import WhatsAppCTA from './WhatsAppCTA';
 
 type NavItem =
   | { type: 'link'; label: string; href: string; homepageOnly?: boolean }
@@ -345,7 +344,6 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
           {/* ── Desktop CTA ── */}
           <Link
             href={DOWNLOAD_PAGE_URL}
@@ -358,7 +356,6 @@ export function Navbar() {
             Download app
           </Link>
 
-          <div className={mobileOpen ? "hidden" : "block"}><WhatsAppCTA /></div>
           {/* ── Mobile Hamburger ── */}
           <button
             ref={mobileButtonRef}
@@ -371,7 +368,6 @@ export function Navbar() {
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          </div>
         </nav>
       </header>
 
