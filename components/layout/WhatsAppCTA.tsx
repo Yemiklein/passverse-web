@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Smartphone } from 'lucide-react';
+import { ArrowRight, ChevronDown, Smartphone, X } from 'lucide-react';
 import styles from './WhatsAppCTA.module.css';
 
 const DISMISSED_KEY = 'wa_cta_dismissed';
@@ -105,9 +105,10 @@ export default function WhatsAppCTA() {
       }
 
       const desktop = window.innerWidth >= 768;
-      let top = findPosition(desktop ? 210 : 52);
+      // Include the adjacent dismissal button and spacing in the collision check.
+      let top = findPosition(desktop ? 272 : 88);
       const compact = desktop && top < topLimit;
-      if (compact) top = findPosition(52);
+      if (compact) top = findPosition(88);
       top = Math.max(topLimit, top);
       lift = Math.max(0, Math.round(baseTop - top));
       dock!.style.setProperty('--wa-lift', `${lift}px`);
@@ -201,7 +202,16 @@ export default function WhatsAppCTA() {
           transition={springTransition}
           className={styles.dock}
         >
-          <div className="relative">
+          <div className={styles.controls}>
+            <button
+              type="button"
+              aria-label="Dismiss WhatsApp CTA"
+              title="Hide WhatsApp for this session"
+              onClick={dismiss}
+              className={styles.dismiss}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
             <motion.button
               ref={triggerRef}
               type="button"
@@ -218,6 +228,7 @@ export default function WhatsAppCTA() {
             >
               <WhatsAppMark />
               <span className={styles.label}>Connect on WhatsApp</span>
+              <ChevronDown size={16} aria-hidden="true" className={styles.chevron} />
             </motion.button>
 
             <AnimatePresence mode="wait">
@@ -270,7 +281,7 @@ export default function WhatsAppCTA() {
                   <button
                     type="button"
                     role="menuitem"
-                    aria-label="Dismiss WhatsApp CTA"
+                    aria-label="Hide WhatsApp for this session"
                     onClick={dismiss}
                     className="mt-1 flex min-h-11 w-full items-center justify-center rounded-xl border-t border-[var(--color-border)] px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#087e40]"
                   >

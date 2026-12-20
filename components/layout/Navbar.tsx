@@ -306,7 +306,7 @@ export function Navbar() {
 
           {/* ── Desktop Links ── */}
           <div className="hidden items-center gap-1 xl:flex">
-            {navItems.filter((item) => item.label !== 'Home').map((item) => {
+            {navItems.map((item) => {
               if (item.type === 'dropdown') {
                 return (
                   <DropdownMenu
