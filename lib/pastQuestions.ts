@@ -420,39 +420,39 @@ export const SAMPLE_QUESTIONS: Record<string, PastQuestion[]> = {
 // Subject-specific study tips
 export const STUDY_TIPS: Record<string, string[]> = {
   mathematics: [
-    'Ensure you can solve linear equations, quadratic equations, and geometry without a calculator — JAMB does not permit calculators.',
-    'Practise timed sessions: JAMB Mathematics is 40 questions in 60 minutes — about 90 seconds per question.',
-    'Memorise key formulae for area, volume, trigonometry, and statistics. No formula sheet is provided.',
-    'Work through at least 10 years of past questions, focusing on Algebra, Statistics, and Trigonometry — the highest-weighted topics.',
+    'Practise solving linear and quadratic equations and geometry; check your examination instructions on calculator use.',
+    'Practise timed sessions using the confirmed question count and timing for your examination.',
+    'Recall and practise applying key formulae for area, volume, trigonometry, and statistics.',
+    'Use past questions to check your skills in algebra, statistics, trigonometry and other topics in your syllabus.',
   ],
   english: [
     'Read English newspapers (The Punch, Vanguard) daily to build vocabulary and comprehension speed.',
-    'Focus on Lexis & Structure — it carries the most marks in JAMB English. Learn synonyms, antonyms, and correct usage.',
+    'Revise vocabulary, grammar, synonyms, antonyms and correct usage.',
     'Practise summary writing: identify the main idea of each paragraph and condense it in your own words.',
     'Review common figures of speech (simile, metaphor, personification, irony) and practise identifying them in context.',
   ],
   biology: [
     'Draw and label key structures from memory: cell organelles, the nephron, the heart, and flower structure.',
-    'Focus on classification of organisms, genetics, and ecology — these form approximately 40% of JAMB Biology questions.',
+    'Revise classification of organisms, genetics and ecology using your current syllabus.',
     'Know the difference between mitosis and meiosis in detail: purpose, stages, and outcome.',
-    'Use the PassVerse app for instant explanations — Biology has many subtle MCQ traps that benefit from AI clarification.',
+    'Review available explanations and practise interpreting diagrams and experimental findings.',
   ],
   physics: [
-    'Know your SI units: every JAMB Physics question either directly tests or requires correct units.',
-    'Practise numerical problems daily — at least 50% of the paper involves calculations for speed, force, pressure, and waves.',
-    "Understand Newton's Three Laws in depth; they underpin a large portion of mechanics questions every year.",
+    'Check SI units and conversions whenever working with physical quantities.',
+    'Practise numerical problems involving speed, force, pressure and waves.',
+    "Understand Newton's three laws and practise applying them to unfamiliar situations.",
     'Commit the key formulae to memory: v = fλ (waves), V = IR (electricity), s = ut + ½at² (motion).',
   ],
   chemistry: [
     'Memorise the first 20 elements with their symbols and the periodic table trends (electronegativity, ionisation energy).',
-    'Organic Chemistry (hydrocarbons, alcohols, esters, polymers) accounts for about 25% of JAMB Chemistry — do not skip it.',
-    'Master mole calculations: molar mass, stoichiometry, and concentration problems appear in every paper.',
-    'Revisit acid-base reactions, redox reactions, and electrolysis — reliable sources of 5–8 marks per year.',
+    'Revise organic chemistry topics such as hydrocarbons, alcohols, esters and polymers.',
+    'Master mole calculations: molar mass, stoichiometry and concentration problems.',
+    'Revisit acid-base reactions, redox reactions and electrolysis.',
   ],
   economics: [
     'Understand the four factors of production (land, labour, capital, entrepreneurship) and their rewards (rent, wages, interest, profit).',
     'Study demand and supply curves: practise identifying shifts vs. movements along the curve from written descriptions.',
-    'Learn Nigerian economic history — the oil boom, structural adjustment programmes, and recent monetary policies feature regularly.',
+    'Revise Nigerian economic history, including the oil boom, structural adjustment programmes and monetary policy.',
     'Master the few quantitative areas: GDP calculation, index numbers, and price elasticity of demand.',
   ],
   government: [
@@ -471,12 +471,12 @@ export const STUDY_TIPS: Record<string, string[]> = {
     'Practise preparing Trial Balance, Trading Account, Profit & Loss Account, and Balance Sheet from incomplete records.',
     'Understand the double-entry principle: every transaction has an equal debit and credit entry.',
     'Know the distinction between capital expenditure and revenue expenditure — a common exam trick.',
-    'Master bank reconciliation statements and the correction of errors — these appear on almost every paper.',
+    'Practise bank reconciliation statements and correction of errors.',
   ],
   default: [
     'Start with the most recent 5 years of past questions, then work backwards through the archive.',
     'Track which topics you get wrong, then revise those areas specifically rather than re-reading everything.',
-    'Use the PassVerse app to study offline on your phone — questions are cached after the first load.',
+    'Check available PassVerse question packs and learning resources before travelling or studying offline.',
     'Simulate exam conditions: set a timer and avoid checking answers until you have completed all questions.',
   ],
 };
@@ -485,42 +485,42 @@ export const STUDY_TIPS: Record<string, string[]> = {
 export const SUBJECT_ABOUT: Record<string, { description: string; topics: string[] }> = {
   mathematics: {
     description:
-      'JAMB Mathematics tests candidates on the full SS1–SS3 curriculum with 40 questions in 60 minutes. Questions assess problem-solving ability, numerical reasoning, and application of mathematical concepts. No calculator is permitted.',
+      'Mathematics revision develops problem-solving and numerical reasoning skills. Use your examination syllabus and instructions to check the topics, format and permitted equipment.',
     topics: ['Algebra & Equations', 'Trigonometry', 'Statistics & Probability', 'Numbers & Numeration', 'Mensuration', 'Coordinate Geometry'],
   },
   english: {
     description:
-      'JAMB Use of English is a compulsory subject for all candidates with 60 questions — the most of any JAMB subject. It tests reading comprehension, vocabulary, oral English, and lexis & structure. A strong performance here significantly boosts your aggregate score.',
+      'Revise comprehension, vocabulary, grammar, oral English and other topics specified in your examination syllabus. Practise explaining the main idea and using language accurately.',
     topics: ['Lexis & Structure', 'Reading Comprehension', 'Oral English', 'Summary Writing', 'Register & Varieties', 'Figures of Speech'],
   },
   biology: {
     description:
-      'JAMB Biology covers cell biology, genetics, ecology, evolution, and human physiology with 40 questions. Questions test both factual recall and the ability to interpret diagrams and experimental data. Essential for Medicine, Pharmacy, and Nursing candidates.',
+      'Biology revision covers cell biology, genetics, ecology, evolution and human physiology. Practise interpreting diagrams and experimental data and explaining processes in your own words.',
     topics: ['Cell Structure & Function', 'Genetics & Heredity', 'Ecology & Environment', 'Human Physiology', 'Classification of Organisms', 'Plant Biology'],
   },
   physics: {
     description:
-      'JAMB Physics tests mechanics, waves, electricity, magnetism, and modern physics with 40 questions. About half the paper involves numerical calculations. Physics is compulsory for Engineering, Computer Science, and all physical sciences.',
+      'Physics revision combines concepts and calculations in mechanics, waves, electricity, magnetism and related topics. Check the scope against your current syllabus.',
     topics: ['Mechanics & Motion', 'Waves & Sound', 'Electricity & Magnetism', 'Heat & Temperature', 'Light & Optics', 'Atomic Physics'],
   },
   chemistry: {
     description:
-      'JAMB Chemistry covers atomic structure, chemical bonding, chemical reactions, and organic chemistry with 40 questions. Strong performance is required for Medicine, Pharmacy, Biochemistry, and all Engineering programmes.',
+      'Chemistry revision includes atomic structure, chemical bonding, chemical reactions and organic chemistry. Practise explaining reactions and balancing equations.',
     topics: ['Atomic Structure', 'Chemical Bonding', 'Organic Chemistry', 'Acid-Base Reactions', 'Redox & Electrochemistry', 'The Mole Concept'],
   },
   economics: {
     description:
-      'JAMB Economics tests micro and macroeconomics, Nigerian economic history, and quantitative reasoning with 40 questions. Popular among Arts and Social Sciences candidates and often the deciding factor for admission into Business Administration.',
+      'Economics revision involves microeconomics, macroeconomics, Nigerian economic history and quantitative reasoning. Practise interpreting graphs and explaining economic concepts.',
     topics: ['Demand & Supply', 'National Income', 'Money & Banking', 'International Trade', 'Nigerian Economic History', 'Index Numbers'],
   },
   government: {
     description:
-      'JAMB Government tests political theory, Nigerian constitutional history, comparative government, and international relations. It is compulsory for Law, Political Science, and Public Administration candidates.',
+      'Government revision includes political theory, Nigerian constitutional history, comparative government and international relations. Check topics and requirements for your specific examination.',
     topics: ['Nigerian Constitution', 'Arms of Government', 'Political Parties', 'Federalism', 'Foreign Policy', 'International Organisations'],
   },
   default: {
     description:
-      'This subject is tested across multiple Nigerian examinations. Questions draw from the standard secondary school curriculum and assess both foundational knowledge and the ability to apply concepts to new situations.',
+      'Use the current syllabus or official screening instructions to identify relevant topics, then practise applying concepts to new situations.',
     topics: ['Core Curriculum Topics', 'Applied Concepts', 'Problem Solving', 'Critical Thinking'],
   },
 };

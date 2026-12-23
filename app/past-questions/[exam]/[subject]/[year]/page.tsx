@@ -126,14 +126,14 @@ export default async function YearPage({ params }: Props) {
   const faqs = [
     {
       question: `Are these real ${examMeta.label} past questions?`,
-      answer: `The website offers sample questions and study guidance for ${examMeta.label}. Check the app for available year-specific question packs.`,
+      answer: `The displayed model samples are general revision examples, not verified questions from ${year}. Check the app for available year-specific question packs.`,
     },
     {
       question: `How many questions are in ${examMeta.label} ${subjectMeta.label}?`,
       answer:
         exam === 'jamb'
-          ? `JAMB ${subjectMeta.label} has 40 questions to be answered in 60 minutes (Use of English has 60 questions).`
-          : `${examMeta.label} ${subjectMeta.label} typically contains between 40 and 60 multiple-choice questions depending on the year and paper.`,
+          ? 'Check the current JAMB UTME instructions for the question count, format and total examination duration.'
+          : `Check the official ${examMeta.label} instructions for the relevant sitting and paper; question counts and timing vary.`,
     },
     {
       question: 'Can I practise offline?',
@@ -246,7 +246,7 @@ export default async function YearPage({ params }: Props) {
                     <svg className="h-4 w-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M8 5v14l11-7z" />
                     </svg>
-                    Practice Interactively
+                    Explore Web Practice
                   </Link>
                 </div>
               </div>
@@ -254,23 +254,34 @@ export default async function YearPage({ params }: Props) {
               {/* Sample questions */}
               <div className="mb-10">
                 <h2 className="text-xl font-bold text-[var(--color-gray-900)] mb-4">
-                  Sample Questions
+                  Model Revision Questions
                 </h2>
 
                 {hasQuestions ? (
-                  <QuestionAccordion questions={questions} />
+                  <><p className="mb-3 text-sm text-[var(--color-gray-600)]">These are general revision examples, not verified questions from {year}.</p><QuestionAccordion questions={questions} /></>
                 ) : (
                   <div className="rounded-xl border border-[var(--color-gray-100)] bg-[var(--color-gray-50)] p-8 text-center">
                     <p className="text-4xl mb-3" aria-hidden="true">📱</p>
                     <p className="font-semibold text-[var(--color-gray-900)] mb-1">
-                      Practice these questions on the PassVerse app
+                      No model samples are displayed for this page yet
                     </p>
                     <p className="text-sm text-[var(--color-gray-400)]">
-                      Check the app for available question packs and built-in explanations.
+                      Check available study resources and question packs.
                     </p>
                   </div>
                 )}
               </div>
+
+              {((exam === 'waec' || exam === 'gce') && subject === 'biology') && (
+                <p className="mb-6 text-sm text-[var(--color-gray-600)]">
+                  Try the {exam === 'gce' ? 'private-candidate practical interpretation' : 'school-candidate theory'} Biology worksheet in the <Link href="/resources/revision-notes" className="font-semibold text-[var(--color-primary)] hover:underline">revision resources</Link>.
+                </p>
+              )}
+              {((exam === 'jamb' || exam === 'waec' || exam === 'gce') && subject === 'mathematics') && (
+                <p className="mb-6 text-sm text-[var(--color-gray-600)]">
+                  Review the <Link href="/resources/formula-sheets" className="font-semibold text-[var(--color-primary)] hover:underline">Mathematics formula sheets and worked examples</Link> alongside your current syllabus.
+                </p>
+              )}
 
               {/* Mid-page CTA */}
               <div className="rounded-2xl bg-[linear-gradient(120deg,#101e52,#173ba8)] p-6 text-white mb-10">
@@ -431,7 +442,7 @@ export default async function YearPage({ params }: Props) {
                     {[
                       { label: 'How to Score 300+ in JAMB', href: '/blog/how-to-score-300-in-jamb' },
                       { label: 'JAMB Mathematics Tips', href: '/blog/jamb-mathematics-past-questions-2020-2024' },
-                      { label: 'WAEC Timetable 2025',   href: '/blog/waec-timetable-2025' },
+                      { label: 'Free Learning Resources', href: '/resources' },
                     ].map((link) => (
                       <li key={link.href}>
                         <Link
