@@ -136,6 +136,14 @@ export default async function SubjectPage({ params }: Props) {
                 </p>
               </div>
 
+              {exam === 'jamb' && subject === 'english' && (
+                <aside className="pv-route-surface mb-8 p-5 sm:p-6">
+                  <h2 className="pv-card-title font-bold">2027 JAMB reading text: Wounds to Wings</h2>
+                  <p className="mt-2 text-[var(--color-gray-600)]">Revise the novel with all 11 chapter summaries, character notes, original model questions and a printable study companion.</p>
+                  <Link href="/resources/jamb-novels/2027/wounds-to-wings" className="mt-3 inline-flex min-h-11 items-center font-semibold text-blue-700 underline">Explore the Wounds to Wings study guide</Link>
+                </aside>
+              )}
+
               {/* Year grid */}
               <div className="mb-10">
                 <h2 className="text-xl font-bold text-[var(--color-gray-900)] mb-5">

@@ -742,9 +742,9 @@ export const FEATURE_CATALOGUE: FeatureEntry[] = [
   {
     key: 'jamb-novel',
     group: 'supporting',
-    title: 'JAMB Novel resources — previous reading text',
+    title: 'JAMB novel resources — annual reading texts',
     summary:
-      'The Lekki Headmaster, an earlier reading text, remains available in the app. The 2027 text, Wounds to Wings, is not yet integrated.',
+      'Study Wounds to Wings for the 2027 UTME. The Lekki Headmaster remains available in the app for revision of the earlier reading text.',
     inventoryRef: 'F23',
     href: '/features/jamb-novel',
     appStatus: 'available',
@@ -754,8 +754,7 @@ export const FEATURE_CATALOGUE: FeatureEntry[] = [
       offline: 'Yes — built into the app',
     },
     limitations: [
-      'Covers the one currently implemented novel; an annual novel library is planned.',
-      'Novel progress is not saved between visits.',
+      'Choose the reading text prescribed for your UTME year.',
     ],
     relatedKeys: ['revision-centre', 'past-question-practice'],
     layoutHint: 'list',
